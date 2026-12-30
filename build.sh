@@ -9,7 +9,7 @@ out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 for part in src audit; do
   mkdir -p "$out/$part"
-  "$JAVA" -jar .deps/ecj.jar -25 -proc:none -warn:none -cp "$CP:$FP" -d "$out/$part" "$part"
+  "$JAVA" -jar .deps/ecj.jar -25 -proc:none -warn:none -cp "$CP${SEP:-:}$FP" -d "$out/$part" "$part"
 done
 cp -R resources/. "$out/src/"
 cp -R audit-data/. "$out/audit/"

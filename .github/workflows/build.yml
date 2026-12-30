@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       run_full_tests:
-        description: 'Executar bateria completa (test.sh — gera ~17k chunks, mais demorado)'
+        description: 'Executar bateria completa (test.sh — Linux, mais demorado)'
         required: false
         type: boolean
         default: false
@@ -19,7 +19,7 @@ concurrency:
 jobs:
   build:
     name: Compilar JAR e testar regressão
-    runs-on: ubuntu-24.04
+    runs-on: windows-latest
     timeout-minutes: 20
 
     steps:
@@ -38,9 +38,6 @@ jobs:
           python-version: '3.12'
           cache: pip
 
-      - name: Garantir zip instalado
-        run: command -v zip >/dev/null 2>&1 || (sudo apt-get update && sudo apt-get install -y zip)
-
       - name: Cache das dependências do build (.deps)
         uses: actions/cache@v4
         with:
@@ -48,12 +45,58 @@ jobs:
           key: deps-${{ hashFiles('dependencies.json') }}
 
       - name: Instalar dependências Python
-        run: python3 -m pip install -r requirements.txt
+        run: python -m pip install -r requirements.txt
 
-      - name: Compilar mod e rodar regression.py
+      - name: Baixar dependências, preparar mapa e testar regressão
+        shell: bash
         run: |
-          chmod +x build.sh test.sh classpath.sh
-          bash build.sh
+          python dependencies.py
+          python prepare.py
+          python tests/regression.py
+
+      - name: Compilar mod e empacotar Anel_das_Mares_v39.jar
+        shell: python
+        run: |
+          import pathlib, shutil, subprocess, tempfile, zipfile
+
+          root = pathlib.Path.cwd()
+          deps = root / ".deps"
+          meta_jars = sorted(str(p) for p in (deps / "META-INF").rglob("*.jar"))
+          top_jars = sorted(
+              str(p) for p in deps.glob("*.jar")
+              if p.name not in ("server.jar", "ecj.jar")
+          )
+          cp = ";".join(meta_jars + top_jars)
+
+          with tempfile.TemporaryDirectory() as tmp:
+              out = pathlib.Path(tmp)
+              for part in ("src", "audit"):
+                  dest = out / part
+                  dest.mkdir(parents=True, exist_ok=True)
+                  subprocess.check_call([
+                      "java", "-jar", str(deps / "ecj.jar"),
+                      "-25", "-proc:none", "-warn:none",
+                      "-cp", cp, "-d", str(dest), part,
+                  ])
+
+              shutil.copytree(root / "resources", out / "src", dirs_exist_ok=True)
+              shutil.copytree(root / "audit-data", out / "audit", dirs_exist_ok=True)
+
+              def pack(folder, jar_path):
+                  with zipfile.ZipFile(jar_path, "w", zipfile.ZIP_DEFLATED) as zf:
+                      for f in sorted(folder.rglob("*")):
+                          if f.is_file():
+                              zf.write(f, f.relative_to(folder).as_posix())
+
+              mods = root / ".build" / "mods"
+              mods.mkdir(parents=True, exist_ok=True)
+              pack(out / "src", out / "Anel_das_Mares_v39.jar")
+              pack(out / "audit", out / "Inspect.jar")
+              shutil.copy2(out / "Anel_das_Mares_v39.jar", mods / "Anel_das_Mares_v39.jar")
+              shutil.copy2(out / "Inspect.jar", mods / "Inspect.jar")
+              shutil.copy2(out / "Anel_das_Mares_v39.jar", root / "Anel_das_Mares_v39.jar")
+
+          print("JAR gerado:", (root / "Anel_das_Mares_v39.jar").stat().st_size, "bytes")
 
       - name: Publicar Anel_das_Mares_v39.jar
         uses: actions/upload-artifact@v4

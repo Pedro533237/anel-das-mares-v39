@@ -1,0 +1,1 @@
+{"required":true,"package":"anel.mixin","compatibilityLevel":"JAVA_25","mixins":["Seed","Compiler","Generator","Biomes","Starts","Water","Carvers","Geodes","Surface"],"injectors":{"defaultRequire":1}}

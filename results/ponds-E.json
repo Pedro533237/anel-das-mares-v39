@@ -1,0 +1,42 @@
+[
+ {
+  "x": 20,
+  "z": -55,
+  "columns": 588,
+  "wrong": 0,
+  "planned_depth": 5,
+  "water_top": [
+   62
+  ]
+ },
+ {
+  "x": -43,
+  "z": 12,
+  "columns": 470,
+  "wrong": 0,
+  "planned_depth": 4,
+  "water_top": [
+   62
+  ]
+ },
+ {
+  "x": 52,
+  "z": 40,
+  "columns": 429,
+  "wrong": 0,
+  "planned_depth": 4,
+  "water_top": [
+   62
+  ]
+ },
+ {
+  "x": -310,
+  "z": 508,
+  "columns": 1544,
+  "wrong": 0,
+  "planned_depth": 6,
+  "water_top": [
+   62
+  ]
+ }
+]

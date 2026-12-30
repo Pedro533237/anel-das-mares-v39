@@ -1,0 +1,188 @@
+[12:13:31] [main/INFO]: Loading Minecraft 26.4.1 with Fabric Loader 0.20.1
+[12:13:31] [main/INFO]: Mappings not present!
+[12:13:31] [main/INFO]: Loading 6 mods:
+	- anel_audit 1.0.0
+	- anel_mares 39.0.0
+	- fabricloader 0.20.1
+	   \-- mixinextras 0.5.5
+	- java 25
+	- minecraft 26.4.1
+[12:13:31] [main/INFO]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:<work>/lib/sponge-mixin.jar Service=Knot/Fabric Env=SERVER
+[12:13:32] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.joml.MemUtil$MemUtilUnsafe (file:<work>/META-INF/libraries/org/joml/joml/1.10.9/joml-1.10.9.jar)
+WARNING: Please consider reporting this to the maintainers of class org.joml.MemUtil$MemUtilUnsafe
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[12:13:39] [Worker-Main-5/INFO]: Loaded 1919 advancements
+[12:13:40] [main/INFO]: Loading 0 persistent chunks...
+[12:13:40] [main/INFO]: Preparing spawn area: 100%
+[12:13:40] [main/INFO]: Time elapsed: 6 ms
+[12:13:40] [main/INFO]: Started game test server
+[12:13:40] [main/INFO]: [STDOUT]: SEED 26427022
+[12:13:42] [main/INFO]: [STDOUT]: row 1 count 2 1.821577355s loaded 552 errors 0
+[12:13:42] [main/INFO]: [STDOUT]: row 0 count 4 2.063390216s loaded 576 errors 0
+[12:13:44] [main/INFO]: [STDOUT]: row 5 count 8 3.426044471s loaded 1150 errors 0
+[12:13:44] [main/INFO]: [STDOUT]: row 4 count 12 3.770239318s loaded 624 errors 0
+[12:13:45] [main/INFO]: [STDOUT]: row 37 count 15 5.162181047s loaded 1173 errors 0
+[12:13:46] [main/INFO]: [STDOUT]: row 36 count 18 5.58828639s loaded 600 errors 0
+[12:13:46] [main/INFO]: [STDOUT]: row 35 count 21 5.764636128s loaded 600 errors 0
+[12:13:47] [main/INFO]: [STDOUT]: row -77 count 24 6.57277134s loaded 1150 errors 0
+[12:13:47] [main/INFO]: [STDOUT]: row -78 count 27 6.696938372s loaded 600 errors 0
+[12:13:47] [main/INFO]: [STDOUT]: row -79 count 30 6.830314388s loaded 600 errors 0
+[12:13:48] [main/INFO]: [STDOUT]: row 101 count 33 8.176039091s loaded 1150 errors 0
+[12:13:48] [main/INFO]: [STDOUT]: row 100 count 36 8.300126424s loaded 600 errors 0
+[12:13:48] [main/INFO]: [STDOUT]: row 99 count 39 8.3869156s loaded 600 errors 0
+[12:13:50] [main/INFO]: [STDOUT]: row -97 count 42 9.886752584s loaded 1150 errors 0
+[12:13:50] [main/INFO]: [STDOUT]: row -98 count 45 10.022313579s loaded 600 errors 0
+[12:13:50] [main/INFO]: [STDOUT]: row -99 count 48 10.12287264s loaded 600 errors 0
+[12:13:52] [main/INFO]: [STDOUT]: row 89 count 51 11.405753945s loaded 1150 errors 0
+[12:13:52] [main/INFO]: [STDOUT]: row 88 count 54 11.601065511s loaded 600 errors 0
+[12:13:52] [main/INFO]: [STDOUT]: row 87 count 57 11.867610656s loaded 600 errors 0
+[12:13:53] [main/INFO]: [STDOUT]: row -62 count 60 12.854806266s loaded 1150 errors 0
+[12:13:53] [main/INFO]: [STDOUT]: row -63 count 63 12.969287034s loaded 600 errors 0
+[12:13:53] [main/INFO]: [STDOUT]: row -64 count 66 13.070971598s loaded 600 errors 0
+[12:13:54] [main/INFO]: [STDOUT]: row 81 count 69 13.906864166s loaded 1150 errors 0
+[12:13:54] [main/INFO]: [STDOUT]: row 80 count 72 14.071084905s loaded 600 errors 0
+[12:13:54] [main/INFO]: [STDOUT]: row 79 count 75 14.250630827s loaded 600 errors 0
+[12:13:56] [main/INFO]: [STDOUT]: row -64 count 78 15.706063734s loaded 1150 errors 0
+[12:13:56] [main/INFO]: [STDOUT]: row -65 count 81 15.799453929s loaded 600 errors 0
+[12:13:56] [main/INFO]: [STDOUT]: row -66 count 84 15.868409114s loaded 600 errors 0
+[12:13:57] [main/INFO]: [STDOUT]: row 28 count 87 17.112447045s loaded 1150 errors 0
+[12:13:57] [main/INFO]: [STDOUT]: row 27 count 90 17.290642169s loaded 600 errors 0
+[12:13:57] [main/INFO]: [STDOUT]: row 26 count 93 17.381587387s loaded 600 errors 0
+[12:13:58] [main/INFO]: [STDOUT]: row 1 count 96 18.349635859s loaded 1150 errors 0
+[12:13:59] [main/INFO]: [STDOUT]: row 0 count 99 18.446478856s loaded 600 errors 0
+[12:13:59] [main/INFO]: [STDOUT]: row -1 count 102 18.537353229s loaded 600 errors 0
+[12:13:59] [main/INFO]: [STDOUT]: row -28 count 105 19.199499739s loaded 1150 errors 0
+[12:14:00] [main/INFO]: [STDOUT]: row -29 count 108 19.4251387s loaded 600 errors 0
+[12:14:00] [main/INFO]: [STDOUT]: row -30 count 111 19.646955309s loaded 600 errors 0
+[12:14:06] [main/INFO]: [STDOUT]: row 64 count 241 25.650219989s loaded 4071 errors 0
+[12:14:08] [main/INFO]: [STDOUT]: row 63 count 371 27.698938708s loaded 3648 errors 0
+[12:14:10] [main/INFO]: [STDOUT]: row 62 count 501 29.570780863s loaded 3648 errors 0
+[12:14:11] [main/INFO]: [STDOUT]: row 61 count 631 31.046451886s loaded 3648 errors 0
+[12:14:13] [main/INFO]: [STDOUT]: row 60 count 761 32.494119366s loaded 3648 errors 0
+[12:14:14] [main/INFO]: [STDOUT]: row 59 count 891 33.913954946s loaded 3648 errors 0
+[12:14:15] [main/INFO]: [STDOUT]: row 58 count 1021 35.243911305s loaded 3648 errors 0
+[12:14:17] [main/INFO]: [STDOUT]: row 57 count 1151 36.635489886s loaded 3648 errors 0
+[12:14:18] [main/INFO]: [STDOUT]: row 56 count 1281 37.873673552s loaded 3648 errors 0
+[12:14:19] [main/INFO]: [STDOUT]: row 55 count 1411 39.132294814s loaded 3648 errors 0
+[12:14:21] [main/INFO]: [STDOUT]: row 54 count 1541 40.491923171s loaded 3648 errors 0
+[12:14:22] [main/INFO]: [STDOUT]: row 53 count 1671 41.818242902s loaded 3648 errors 0
+[12:14:24] [main/INFO]: [STDOUT]: row 52 count 1801 43.445083549s loaded 3648 errors 0
+[12:14:25] [main/INFO]: [STDOUT]: row 51 count 1931 44.866424033s loaded 3648 errors 0
+[12:14:27] [main/INFO]: [STDOUT]: row 50 count 2061 46.481975748s loaded 3648 errors 0
+[12:14:28] [main/INFO]: [STDOUT]: row 49 count 2191 47.825546766s loaded 3648 errors 0
+[12:14:29] [main/INFO]: [STDOUT]: row 48 count 2321 49.287760117s loaded 3648 errors 0
+[12:14:31] [main/INFO]: [STDOUT]: row 47 count 2451 50.678458256s loaded 3648 errors 0
+[12:14:32] [main/INFO]: [STDOUT]: row 46 count 2581 52.060297799s loaded 3648 errors 0
+[12:14:34] [main/INFO]: [STDOUT]: row 45 count 2711 53.832700593s loaded 3648 errors 0
+[12:14:35] [main/INFO]: [STDOUT]: row 44 count 2841 55.097265466s loaded 3648 errors 0
+[12:14:37] [main/INFO]: [STDOUT]: row 43 count 2971 56.710033455s loaded 3648 errors 0
+[12:14:38] [main/INFO]: [STDOUT]: row 42 count 3101 58.153188658s loaded 3648 errors 0
+[12:14:40] [main/INFO]: [STDOUT]: row 41 count 3231 60.195127767s loaded 3648 errors 0
+[12:14:42] [main/INFO]: [STDOUT]: row 40 count 3361 61.684294631s loaded 3648 errors 0
+[12:14:43] [main/INFO]: [STDOUT]: row 39 count 3491 63.334704515s loaded 3648 errors 0
+[12:14:45] [main/INFO]: [STDOUT]: row 38 count 3621 64.671352558s loaded 3648 errors 0
+[12:14:46] [main/INFO]: [STDOUT]: row 37 count 3751 65.954255001s loaded 3648 errors 0
+[12:14:47] [main/INFO]: [STDOUT]: row 36 count 3881 67.344437629s loaded 3648 errors 0
+[12:14:49] [main/INFO]: [STDOUT]: row 35 count 4011 68.709389441s loaded 3648 errors 0
+[12:14:50] [main/INFO]: [STDOUT]: row 34 count 4141 70.154768852s loaded 3648 errors 0
+[12:14:52] [main/INFO]: [STDOUT]: row 33 count 4271 71.651312802s loaded 3648 errors 0
+[12:14:53] [main/INFO]: [STDOUT]: row 32 count 4401 73.00501421s loaded 3648 errors 0
+[12:14:55] [main/INFO]: [STDOUT]: row 31 count 4531 74.404158149s loaded 3648 errors 0
+[12:14:56] [main/INFO]: [STDOUT]: row 30 count 4661 76.083498229s loaded 3648 errors 0
+[12:14:58] [main/INFO]: [STDOUT]: row 29 count 4791 77.933877463s loaded 3648 errors 0
+[12:15:00] [main/INFO]: [STDOUT]: row 28 count 4921 79.491025624s loaded 3648 errors 0
+[12:15:01] [main/INFO]: [STDOUT]: row 27 count 5051 81.056704864s loaded 3648 errors 0
+[12:15:03] [main/INFO]: [STDOUT]: row 26 count 5181 82.640098383s loaded 3648 errors 0
+[12:15:04] [main/INFO]: [STDOUT]: row 25 count 5311 84.003923085s loaded 3648 errors 0
+[12:15:06] [main/INFO]: [STDOUT]: row 24 count 5441 85.841967644s loaded 3648 errors 0
+[12:15:07] [main/INFO]: [STDOUT]: row 23 count 5571 87.311878899s loaded 3648 errors 0
+[12:15:09] [main/INFO]: [STDOUT]: row 22 count 5701 88.643536139s loaded 3648 errors 0
+[12:15:10] [main/INFO]: [STDOUT]: row 21 count 5831 90.140201397s loaded 3648 errors 0
+[12:15:12] [main/INFO]: [STDOUT]: row 20 count 5961 91.444757873s loaded 3648 errors 0
+[12:15:13] [main/INFO]: [STDOUT]: row 19 count 6091 92.727294488s loaded 3648 errors 0
+[12:15:14] [main/INFO]: [STDOUT]: row 18 count 6221 94.046168525s loaded 3648 errors 0
+[12:15:16] [main/INFO]: [STDOUT]: row 17 count 6351 95.448085126s loaded 3648 errors 0
+[12:15:17] [main/INFO]: [STDOUT]: row 16 count 6481 96.822276388s loaded 3648 errors 0
+[12:15:18] [main/INFO]: [STDOUT]: row 15 count 6611 98.071924893s loaded 3648 errors 0
+[12:15:20] [main/INFO]: [STDOUT]: row 14 count 6741 99.411915914s loaded 3648 errors 0
+[12:15:21] [main/INFO]: [STDOUT]: row 13 count 6871 100.829499663s loaded 3648 errors 0
+[12:15:22] [main/INFO]: [STDOUT]: row 12 count 7001 102.294514158s loaded 3648 errors 0
+[12:15:24] [main/INFO]: [STDOUT]: row 11 count 7131 103.569655357s loaded 3648 errors 0
+[12:15:25] [main/INFO]: [STDOUT]: row 10 count 7261 105.063602795s loaded 3648 errors 0
+[12:15:27] [main/INFO]: [STDOUT]: row 9 count 7391 106.905978328s loaded 3648 errors 0
+[12:15:28] [main/INFO]: [STDOUT]: row 8 count 7521 108.150875979s loaded 3648 errors 0
+[12:15:30] [main/INFO]: [STDOUT]: row 7 count 7651 109.583273963s loaded 3648 errors 0
+[12:15:31] [main/INFO]: [STDOUT]: row 6 count 7781 110.921710657s loaded 3648 errors 0
+[12:15:32] [main/INFO]: [STDOUT]: row 5 count 7911 112.23170906s loaded 3648 errors 0
+[12:15:34] [main/INFO]: [STDOUT]: row 4 count 8041 113.801077742s loaded 3648 errors 0
+[12:15:35] [main/INFO]: [STDOUT]: row 3 count 8171 115.24561144s loaded 3648 errors 0
+[12:15:37] [main/INFO]: [STDOUT]: row 2 count 8301 116.680570829s loaded 3648 errors 0
+[12:15:38] [main/INFO]: [STDOUT]: row 1 count 8431 118.347020098s loaded 3648 errors 0
+[12:15:40] [main/INFO]: [STDOUT]: row 0 count 8561 119.817265923s loaded 3648 errors 0
+[12:15:41] [main/INFO]: [STDOUT]: row -1 count 8691 121.13263624s loaded 3648 errors 0
+[12:15:43] [main/INFO]: [STDOUT]: row -2 count 8821 122.645954998s loaded 3648 errors 0
+[12:15:44] [main/INFO]: [STDOUT]: row -3 count 8951 124.03444057s loaded 3648 errors 0
+[12:15:46] [main/INFO]: [STDOUT]: row -4 count 9081 125.681160827s loaded 3648 errors 0
+[12:15:47] [main/INFO]: [STDOUT]: row -5 count 9211 127.364169974s loaded 3648 errors 0
+[12:15:49] [main/INFO]: [STDOUT]: row -6 count 9341 128.921171207s loaded 3648 errors 0
+[12:15:51] [main/INFO]: [STDOUT]: row -7 count 9471 130.606332593s loaded 3648 errors 0
+[12:15:52] [main/INFO]: [STDOUT]: row -8 count 9601 132.09904211s loaded 3648 errors 0
+[12:15:54] [main/INFO]: [STDOUT]: row -9 count 9731 133.504891791s loaded 3648 errors 0
+[12:15:55] [main/INFO]: [STDOUT]: row -10 count 9861 134.998806069s loaded 3648 errors 0
+[12:15:57] [main/INFO]: [STDOUT]: row -11 count 9991 136.448282117s loaded 3648 errors 0
+[12:15:58] [main/INFO]: [STDOUT]: row -12 count 10121 137.831554007s loaded 3648 errors 0
+[12:15:59] [main/INFO]: [STDOUT]: row -13 count 10251 139.176193005s loaded 3648 errors 0
+[12:16:01] [main/INFO]: [STDOUT]: row -14 count 10381 140.562477427s loaded 3648 errors 0
+[12:16:02] [main/INFO]: [STDOUT]: row -15 count 10511 142.086274533s loaded 3648 errors 0
+[12:16:04] [main/INFO]: [STDOUT]: row -16 count 10641 143.49772857s loaded 3648 errors 0
+[12:16:05] [main/INFO]: [STDOUT]: row -17 count 10771 145.135434512s loaded 3648 errors 0
+[12:16:07] [main/INFO]: [STDOUT]: row -18 count 10901 146.630293767s loaded 3648 errors 0
+[12:16:08] [main/INFO]: [STDOUT]: row -19 count 11031 147.95441165s loaded 3648 errors 0
+[12:16:10] [main/INFO]: [STDOUT]: row -20 count 11161 149.429263502s loaded 3648 errors 0
+[12:16:11] [main/INFO]: [STDOUT]: row -21 count 11291 150.914045919s loaded 3648 errors 0
+[12:16:12] [main/INFO]: [STDOUT]: row -22 count 11421 152.119438117s loaded 3648 errors 0
+[12:16:14] [main/INFO]: [STDOUT]: row -23 count 11551 153.796334977s loaded 3648 errors 0
+[12:16:15] [main/INFO]: [STDOUT]: row -24 count 11681 155.373703239s loaded 3648 errors 0
+[12:16:17] [main/INFO]: [STDOUT]: row -25 count 11811 156.802027658s loaded 3648 errors 0
+[12:16:18] [main/INFO]: [STDOUT]: row -26 count 11941 158.38270926s loaded 3648 errors 0
+[12:16:20] [main/INFO]: [STDOUT]: row -27 count 12071 159.963802263s loaded 3648 errors 0
+[12:16:22] [main/INFO]: [STDOUT]: row -28 count 12201 161.571636099s loaded 3648 errors 0
+[12:16:23] [main/INFO]: [STDOUT]: row -29 count 12331 163.257190619s loaded 3648 errors 0
+[12:16:25] [main/INFO]: [STDOUT]: row -30 count 12461 165.060152444s loaded 3648 errors 0
+[12:16:27] [main/INFO]: [STDOUT]: row -31 count 12591 166.801827496s loaded 3648 errors 0
+[12:16:28] [main/INFO]: [STDOUT]: row -32 count 12721 168.282997434s loaded 3648 errors 0
+[12:16:30] [main/INFO]: [STDOUT]: row -33 count 12851 170.144604114s loaded 3648 errors 0
+[12:16:32] [main/INFO]: [STDOUT]: row -34 count 12981 171.740453138s loaded 3648 errors 0
+[12:16:33] [main/INFO]: [STDOUT]: row -35 count 13111 173.256051881s loaded 3648 errors 0
+[12:16:35] [main/INFO]: [STDOUT]: row -36 count 13241 174.758922407s loaded 3648 errors 0
+[12:16:36] [main/INFO]: [STDOUT]: row -37 count 13371 176.09373047s loaded 3648 errors 0
+[12:16:38] [main/INFO]: [STDOUT]: row -38 count 13501 177.556137628s loaded 3648 errors 0
+[12:16:39] [main/INFO]: [STDOUT]: row -39 count 13631 178.899500546s loaded 3648 errors 0
+[12:16:41] [main/INFO]: [STDOUT]: row -40 count 13761 180.409636235s loaded 3648 errors 0
+[12:16:42] [main/INFO]: [STDOUT]: row -41 count 13891 181.734402451s loaded 3648 errors 0
+[12:16:43] [main/INFO]: [STDOUT]: row -42 count 14021 183.009677488s loaded 3648 errors 0
+[12:16:44] [main/INFO]: [STDOUT]: row -43 count 14151 184.227352807s loaded 3648 errors 0
+[12:16:46] [main/INFO]: [STDOUT]: row -44 count 14281 185.77198388s loaded 3648 errors 0
+[12:16:47] [main/INFO]: [STDOUT]: row -45 count 14411 187.200641956s loaded 3648 errors 0
+[12:16:49] [main/INFO]: [STDOUT]: row -46 count 14541 188.512302089s loaded 3648 errors 0
+[12:16:50] [main/INFO]: [STDOUT]: row -47 count 14671 189.840045628s loaded 3648 errors 0
+[12:16:51] [main/INFO]: [STDOUT]: row -48 count 14801 191.214708439s loaded 3648 errors 0
+[12:16:53] [main/INFO]: [STDOUT]: row -49 count 14931 192.587646452s loaded 3648 errors 0
+[12:16:54] [main/INFO]: [STDOUT]: row -50 count 15061 193.86492067s loaded 3648 errors 0
+[12:16:55] [main/INFO]: [STDOUT]: row -51 count 15191 195.151300344s loaded 3648 errors 0
+[12:16:56] [main/INFO]: [STDOUT]: row -52 count 15321 196.325684725s loaded 3648 errors 0
+[12:16:58] [main/INFO]: [STDOUT]: row -53 count 15451 197.938673845s loaded 3648 errors 0
+[12:16:59] [main/INFO]: [STDOUT]: row -54 count 15581 199.272167811s loaded 3648 errors 0
+[12:17:01] [main/INFO]: [STDOUT]: row -55 count 15711 200.948295323s loaded 3648 errors 0
+[12:17:02] [main/INFO]: [STDOUT]: row -56 count 15841 202.241245354s loaded 3648 errors 0
+[12:17:04] [main/INFO]: [STDOUT]: row -57 count 15971 203.598140175s loaded 3648 errors 0
+[12:17:05] [main/INFO]: [STDOUT]: row -58 count 16101 204.821145401s loaded 3648 errors 0
+[12:17:06] [main/INFO]: [STDOUT]: row -59 count 16231 206.126413402s loaded 3648 errors 0
+[12:17:08] [main/INFO]: [STDOUT]: row -60 count 16361 207.492731297s loaded 3648 errors 0
+[12:17:09] [main/INFO]: [STDOUT]: row -61 count 16491 208.705103808s loaded 3648 errors 0
+[12:17:10] [main/INFO]: [STDOUT]: row -62 count 16621 210.103291493s loaded 3648 errors 0
+[12:17:11] [main/INFO]: [STDOUT]: row -63 count 16751 211.347734586s loaded 3648 errors 0
+[12:17:13] [main/INFO]: [STDOUT]: row -64 count 16881 212.882759639s loaded 3648 errors 0
+[12:17:15] [main/INFO]: [STDOUT]: row -65 count 17011 214.932555154s loaded 3648 errors 0

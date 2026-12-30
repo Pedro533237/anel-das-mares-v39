@@ -1,0 +1,109 @@
+name: Build Anel das Marés v39
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      run_full_tests:
+        description: 'Executar bateria completa (test.sh — gera ~17k chunks, mais demorado)'
+        required: false
+        type: boolean
+        default: false
+
+jobs:
+  build:
+    name: Compilar JAR e testar regressão
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Garantir zip instalado
+        run: command -v zip >/dev/null 2>&1 || (sudo apt-get update && sudo apt-get install -y zip)
+
+      - name: Cache das dependências do build (.deps)
+        uses: actions/cache@v4
+        with:
+          path: .deps
+          key: deps-${{ hashFiles('dependencies.json') }}
+
+      - name: Instalar dependências Python
+        run: python3 -m pip install -r requirements.txt
+
+      - name: Compilar mod e rodar regression.py
+        run: |
+          chmod +x build.sh test.sh classpath.sh
+          bash build.sh
+
+      - name: Publicar Anel_das_Mares_v39.jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: Anel_das_Mares_v39
+          path: Anel_das_Mares_v39.jar
+          if-no-files-found: error
+
+  full-tests:
+    name: Bateria completa (test.sh)
+    needs: build
+    if: github.event_name == 'workflow_dispatch' && inputs.run_full_tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Garantir zip instalado
+        run: command -v zip >/dev/null 2>&1 || (sudo apt-get update && sudo apt-get install -y zip)
+
+      - name: Cache das dependências do build (.deps)
+        uses: actions/cache@v4
+        with:
+          path: .deps
+          key: deps-${{ hashFiles('dependencies.json') }}
+
+      - name: Instalar dependências Python
+        run: python3 -m pip install -r requirements.txt
+
+      - name: Executar bateria completa de testes
+        run: |
+          chmod +x build.sh test.sh classpath.sh
+          bash test.sh
+
+      - name: Publicar relatórios de teste
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorios-testes-v39
+          path: |
+            runs/report
+            runs/*.log
+          if-no-files-found: warn

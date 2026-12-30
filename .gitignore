@@ -1,0 +1,9 @@
+.deps/
+.build/
+.venv/
+runs/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+/Anel_das_Mares_v39.jar

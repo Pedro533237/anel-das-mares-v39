@@ -1,0 +1,65 @@
+ANEL DAS MARÉS v39   |   RESULTADOS DE GERAÇÃO
+Java Edition 26.4.1   •   Fabric Loader 0.20.1   •   Java 25
+Seed 26427022   •   Overworld   •   Servidor local sem interface
+
+RESULTADO GERAL    Parcial. A bateria estrita retorna código 1.
+Os dados são de chunks FULL de mundos novos. Não houve sessão de jogo
+no cliente gráfico. Os testes não simulam a evolução do mundo por horas.
+
+ÁGUA E RELEVO                                  DIRETA       INVERSA
+Colunas examinadas                            4.194.304     4.194.304
+Colunas de água projetadas                    2.424.350     2.424.350
+Com ar no volume de água                              0             0
+Com água corrente inesperada                          0             0
+Vazamentos laterais ou ar sob a água                  0             0
+Superfície planejada ocupada por sólidos            135           154
+Descontinuidades no teste de emendas                  0             0
+Incoerências nos mapas de altura                      0             0
+Desnível a partir de 12 blocos em terra          26.904        26.907
+Dos quais exatamente 12 blocos                    1.562         1.576
+
+Os quatro contornos de lagoa somam 3.031 colunas. Todas terminaram em
+Y=62 nas duas ordens, inclusive no deserto. Os rios e rios congelados
+têm 68.296 colunas planejadas. Nenhuma apresentou ar em Y=62 ou água
+acima em Y=63. A contagem de componentes se manteve em 18 e 2. Nas
+duas ordens, 27 e 30 posições fluviais ficaram ocupadas por árvores ou
+suas bases. A contagem de componentes não prova a passagem de barcos.
+
+O teste de ocupação integral da água falhou com código 1 nas duas ordens.
+Na área inteira, os pontos sinalizados contêm troncos, bases de árvores de
+terra e areia e uma pedra com musgo em X=-766, Z=-236. As coordenadas e
+os blocos observados constam em results/locations-E.csv e locations-F.csv.
+As aberturas naturais continuam possíveis. O diagnóstico de desnível mede a
+diferença entre o solo planejado e o observado e não conta cavernas distintas.
+
+ESTRUTURAS E BIOMAS
+Foram encontrados os 55 inícios originais e as contagens esperadas de peças.
+Houve 148 verificações por ordem em áreas selecionadas de construções, sem
+falhas nos critérios de apoio e cobertura. Os oito navios em terra ou margem
+rasa foram explicitamente aceitos pelo autor. Suas coordenadas X e Z são
+(-1312,-464), (272,1280), (-1744,-1008), (-1568,1408), (-896,-1568),
+(1392,1600), (2032,-1248) e (1920,576). O teste não inspeciona cada peça.
+Nenhuma divergência da grade 3D de biomas importada foi detectada.
+
+CAVERNAS DE Y=-54 ATÉ Y=45                       VANILLA           MOD
+Ar no volume amostrado                            10,11%         8,25%
+Maior conjunto com dois blocos livres         26.886.884    22.018.074
+Parcela do maior conjunto                         72,83%        73,23%
+Minérios com face exposta ao ar                    3,35%         2,76%
+
+A comparação passou nas tolerâncias documentadas. A quantidade de ar ficou
+menor com o relevo personalizado. Os grandes conjuntos conectados também
+existem na referência. A v39 não os separa depois da geração.
+
+ORDEM DE CARREGAMENTO
+O teste de igualdade exata falhou com código 1. Entre 16.999 chunks distintos,
+16.759 tiveram alguma mudança. Foram 5.074.081 diferenças de estado de bloco.
+Nenhuma diferença de bioma, início de estrutura ou contagem de peças.
+O controle adicional sem mod também variou em 256 de 256 chunks, com 279.418
+diferenças. Não é possível atribuir todas as diferenças do mod a uma causa
+única. Os resultados específicos podem variar em outra execução.
+
+O pacote de código traz todos os relatórios e as diferenças em CSV compactado.
+A comparação usa as coordenadas globais e os IDs completos de estado. Para
+ler as propriedades, consulte results/states.txt.gz. Para os critérios e
+limitações dos testes, consulte README.md.

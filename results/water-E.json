@@ -1,0 +1,56 @@
+{
+ "columns": 4194304,
+ "planned": 2424350,
+ "height_errors": 0,
+ "drops_ge12": 26904,
+ "exactly12": 1562,
+ "dry": {
+  "count": 0,
+  "first_xz": []
+ },
+ "spill": {
+  "count": 0,
+  "first_xz": []
+ },
+ "flow": {
+  "count": 0,
+  "first_xz": []
+ },
+ "bed_air": {
+  "count": 0,
+  "first_xz": []
+ },
+ "unfilled_surface": {
+  "count": 135,
+  "first_xz": [
+   [
+    232,
+    -720
+   ],
+   [
+    231,
+    -719
+   ],
+   [
+    232,
+    -719
+   ],
+   [
+    216,
+    -683
+   ],
+   [
+    215,
+    -682
+   ],
+   [
+    216,
+    -682
+   ]
+  ]
+ },
+ "seam": {
+  "count": 0,
+  "first_xz": []
+ }
+}

@@ -1,0 +1,26 @@
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.joml.MemUtil$MemUtilUnsafe (file:<work>/META-INF/libraries/org/joml/joml/1.10.9/joml-1.10.9.jar)
+WARNING: Please consider reporting this to the maintainers of class org.joml.MemUtil$MemUtilUnsafe
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[12:12:10] [Worker-Main-3/INFO]: Loaded 1919 advancements
+[12:12:11] [main/INFO]: Loading 0 persistent chunks...
+[12:12:11] [main/INFO]: Preparing spawn area: 100%
+[12:12:11] [main/INFO]: Time elapsed: 10 ms
+[12:12:11] [main/INFO]: Started game test server
+[12:12:11] [main/INFO]: [STDOUT]: SEED 26427022
+[12:12:15] [main/INFO]: [STDOUT]: row 7 count 16 3.188164743s loaded 874 errors 0
+[12:12:15] [main/INFO]: [STDOUT]: row 6 count 32 3.652110949s loaded 912 errors 0
+[12:12:16] [main/INFO]: [STDOUT]: row 5 count 48 4.436659482s loaded 912 errors 0
+[12:12:17] [main/INFO]: [STDOUT]: row 4 count 64 4.966316031s loaded 912 errors 0
+[12:12:17] [main/INFO]: [STDOUT]: row 3 count 80 5.337831425s loaded 912 errors 0
+[12:12:17] [main/INFO]: [STDOUT]: row 2 count 96 5.711472264s loaded 912 errors 0
+[12:12:18] [main/INFO]: [STDOUT]: row 1 count 112 6.320282521s loaded 912 errors 0
+[12:12:18] [main/INFO]: [STDOUT]: row 0 count 128 6.586977384s loaded 912 errors 0
+[12:12:18] [main/INFO]: [STDOUT]: row -1 count 144 6.882102028s loaded 912 errors 0
+[12:12:19] [main/INFO]: [STDOUT]: row -2 count 160 7.18409183s loaded 912 errors 0
+[12:12:19] [main/INFO]: [STDOUT]: row -3 count 176 7.422751427s loaded 912 errors 0
+[12:12:19] [main/INFO]: [STDOUT]: row -4 count 192 7.787046821s loaded 912 errors 0
+[12:12:20] [main/INFO]: [STDOUT]: row -5 count 208 8.146125528s loaded 912 errors 0
+[12:12:20] [main/INFO]: [STDOUT]: row -6 count 224 8.498429553s loaded 912 errors 0
+[12:12:20] [main/INFO]: [STDOUT]: row -7 count 240 8.873464749s loaded 912 errors 0
+[12:12:21] [main/INFO]: [STDOUT]: row -8 count 256 9.172634773s loaded 912 errors 0

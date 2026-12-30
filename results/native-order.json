@@ -1,0 +1,67 @@
+{
+ "chunks": 256,
+ "different": 256,
+ "states": 279418,
+ "frequent": [
+  [
+   "coal_ore",
+   "stone",
+   19446
+  ],
+  [
+   "stone",
+   "coal_ore",
+   18741
+  ],
+  [
+   "air",
+   "dark_oak_leaves",
+   17634
+  ],
+  [
+   "dark_oak_leaves",
+   "air",
+   17428
+  ],
+  [
+   "air",
+   "pale_oak_leaves",
+   9615
+  ],
+  [
+   "pale_oak_leaves",
+   "air",
+   8298
+  ],
+  [
+   "air",
+   "dark_oak_log",
+   7337
+  ],
+  [
+   "dark_oak_log",
+   "air",
+   6947
+  ],
+  [
+   "deepslate",
+   "sculk",
+   6251
+  ],
+  [
+   "dark_oak_leaves",
+   "dark_oak_leaves",
+   5710
+  ],
+  [
+   "air",
+   "sculk_vein",
+   5555
+  ],
+  [
+   "oak_leaves",
+   "air",
+   5009
+  ]
+ ]
+}

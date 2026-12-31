@@ -1,0 +1,12 @@
+{
+ "all": {
+  "faces": 13192782,
+  "windows": 35684,
+  "per_million": 2704.81
+ },
+ "city_area": {
+  "faces": 227678,
+  "windows": 1742,
+  "per_million": 7651.16
+ }
+}

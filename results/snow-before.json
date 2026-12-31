@@ -1,0 +1,200 @@
+{
+ "riverside": {
+  "columns": 4588,
+  "snow": 1294
+ },
+ "valley_exit": {
+  "columns": 377,
+  "snow": 31
+ },
+ "foremost_tip": {
+  "columns": 377,
+  "snow": 11
+ },
+ "summit": {
+  "columns": 1009,
+  "snow": 14
+ },
+ "village_ridge": [
+  {
+   "x": -73,
+   "z": -657,
+   "columns": 441,
+   "snow": 12
+  },
+  {
+   "x": -50,
+   "z": -686,
+   "columns": 441,
+   "snow": 0
+  },
+  {
+   "x": -36,
+   "z": -710,
+   "columns": 441,
+   "snow": 0
+  },
+  {
+   "x": -32,
+   "z": -739,
+   "columns": 441,
+   "snow": 101
+  }
+ ],
+ "patches": [
+  {
+   "columns": 12388,
+   "center": [
+    -108,
+    -724
+   ]
+  },
+  {
+   "columns": 705,
+   "center": [
+    -2,
+    -750
+   ]
+  },
+  {
+   "columns": 508,
+   "center": [
+    -88,
+    -605
+   ]
+  },
+  {
+   "columns": 478,
+   "center": [
+    -35,
+    -535
+   ]
+  },
+  {
+   "columns": 409,
+   "center": [
+    -27,
+    -568
+   ]
+  },
+  {
+   "columns": 329,
+   "center": [
+    -157,
+    -722
+   ]
+  },
+  {
+   "columns": 316,
+   "center": [
+    -29,
+    -602
+   ]
+  },
+  {
+   "columns": 180,
+   "center": [
+    -82,
+    -524
+   ]
+  },
+  {
+   "columns": 178,
+   "center": [
+    -110,
+    -568
+   ]
+  },
+  {
+   "columns": 133,
+   "center": [
+    -39,
+    -643
+   ]
+  },
+  {
+   "columns": 97,
+   "center": [
+    -44,
+    -588
+   ]
+  },
+  {
+   "columns": 86,
+   "center": [
+    -162,
+    -467
+   ]
+  },
+  {
+   "columns": 40,
+   "center": [
+    -118,
+    -644
+   ]
+  },
+  {
+   "columns": 31,
+   "center": [
+    -151,
+    -539
+   ]
+  },
+  {
+   "columns": 15,
+   "center": [
+    -22,
+    -674
+   ]
+  },
+  {
+   "columns": 14,
+   "center": [
+    -93,
+    -591
+   ]
+  },
+  {
+   "columns": 13,
+   "center": [
+    -90,
+    -540
+   ]
+  },
+  {
+   "columns": 13,
+   "center": [
+    -76,
+    -614
+   ]
+  },
+  {
+   "columns": 12,
+   "center": [
+    -104,
+    -610
+   ]
+  },
+  {
+   "columns": 12,
+   "center": [
+    -92,
+    -534
+   ]
+  },
+  {
+   "columns": 9,
+   "center": [
+    -100,
+    -490
+   ]
+  },
+  {
+   "columns": 9,
+   "center": [
+    -147,
+    -733
+   ]
+  }
+ ]
+}

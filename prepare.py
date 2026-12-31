@@ -16,6 +16,28 @@ wet=h<SEA
 thin=(~wet)&(~nd.binary_opening(~wet,iterations=2))&(h<=63)
 wet|=small(~wet,24)|((nd.gaussian_filter(wet.astype('f'),1.8)>.56)&thin)
 wet &= ~small(wet,10)
+# Slightly reduce shallow water in swamp and mangrove_swamp so they feel more playable and less flooded.
+names_path=root/'resources/anel/names.txt'
+quart_path=data/'biomes41.gz'
+if names_path.exists() and quart_path.exists():
+    _names=names_path.read_text().splitlines()
+    with gzip.open(quart_path,'rb') as _qf:
+        _q=np.frombuffer(_qf.read(),'u1').reshape(96,512,512)
+    _hy=np.clip((h[2::4,2::4].astype('i4')+64)//4,0,95)
+    _zz,_xx=np.indices((512,512))
+    _sb=_q[_hy,_zz,_xx]
+    _swamp_ids=[_names.index(b) for b in ('minecraft:swamp','minecraft:mangrove_swamp') if b in _names]
+    if _swamp_ids:
+        _sm_q=np.isin(_sb,_swamp_ids)
+        _sm=np.repeat(np.repeat(_sm_q,4,axis=0),4,axis=1)
+        _dry_rng=np.random.default_rng(707)
+        _n1=nd.zoom(_dry_rng.normal(size=(N//24+2,N//24+2)).astype('f'),N/(N//24+2),order=3)
+        _n2=nd.zoom(_dry_rng.normal(size=(N//10+2,N//10+2)).astype('f'),N/(N//10+2),order=3)
+        _raise_field=nd.gaussian_filter(_n1*0.65+_n2*0.35,1.2)
+        # Raise shallow swamp/mangrove water (h >= 58) in organic mounds while keeping main channels wet
+        _drain=_sm & wet & (h>=58) & (_raise_field>0.02)
+        wet &= ~_drain
+        h=np.where(_drain,62,h)
 # Feed the old pond outlines into the same sea-level shore computation as rivers.
 z,x=np.ogrid[-1024:1024,-1024:1024]
 lx=(x+310)+2.1*np.sin(.11*z)+1.4*np.sin(.21*z+.1*x)
@@ -63,6 +85,35 @@ assert not ((water>0)&(h>=water)).any()
 assert np.all(water[wet]==62) and h[1024,1024]==67
 # The shore protection fades continuously, including across chunk boundaries.
 guard=np.rint(255*(1-smooth((inland-3)/18))).astype('u1')
+from ridges import peaks,mouths
+bm=np.load(data/"relevo.npz")["bm"]
+h=peaks(h,bm,guard,noise,smooth)
+from valley import sculpt
+sculpt(h,bm,water)
+from serra import region
+region(h,bm,water)
+from east import eastern_summit
+eastern_summit(h,bm,water)
+from pass_west import western_pass
+western_pass(h,water)
+from ranges import refine
+refine(h,bm,water,guard)
+mouths(h,water)
 with gzip.GzipFile(root/'resources/anel/plan.gz','wb',mtime=0) as f:
     for array in [h,water,guard]:f.write(array.astype('u1').tobytes())
 print('planned columns',np.unique(water,return_counts=True))
+
+# Classify coast with the design raster, independently of native biome fuzz.
+summit=nd.gaussian_filter(nd.maximum_filter(h,size=29).astype('f'),10)
+peak=smooth((summit-104)/41)
+with gzip.GzipFile(root/'resources/anel/zone.gz','wb',mtime=0) as f:
+    for a in [bm,np.rint(peak*255)]:f.write(a.astype('u1').tobytes())
+
+# Apply the two latest stages before compilation. Never open a region file.
+from taiga48 import change
+from iglu49 import relocate
+res=root/'resources'
+assets={p.relative_to(res).as_posix():p.read_bytes() for p in (res/'anel').iterdir() if p.is_file()}
+change(assets)
+relocate(root,assets)
+for k,v in assets.items():(res/k).write_bytes(v)

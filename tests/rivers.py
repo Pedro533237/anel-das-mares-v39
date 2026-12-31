@@ -5,7 +5,7 @@ from scipy.ndimage import label
 def main(path,out):
     d=World(path)
     h,w,_=plan()
-    terrain=np.load(root/'inputs/relevo.npz')['bm']
+    terrain=np.frombuffer(gzip.open(root/'resources/anel/zone.gz').read(),'u1').reshape(2,2048,2048)[0]
     lookup=json.loads((root/'inputs/lut').read_text())[1]
     counts={}
     fails=0

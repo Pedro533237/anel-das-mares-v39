@@ -1,43 +1,35 @@
-# Anel das Marés • v39 experimental
+# Anel das Marés v49
 
-Para jogar, veja INSTALAR.txt. Para reproduzir a geração e os testes, use este diretório. A pasta inputs/empty contém um mundo de sobrevivência inicializado com a seed 26427022, sem chunks. Os mundos dos testes são descartáveis.
+Projeto do gerador para Minecraft Java 26.4.1, Fabric Loader 0.20.1, Java 25 e seed 26427022. A área central mede 2048 × 2048 blocos. O JAR contém o plano do mundo. O jogo gera os chunks durante a exploração. A compilação é feita com ECJ e Bash.
 
-## Como o gerador funciona
+## Compilar sem gerar o mundo
 
-1. `prepare.py` lê a altura de `inputs/relevo.npz` como [Z + 1024, X + 1024]. O desenho original da costa recebe a correção de margens da v38 adaptada para a grade inteira. As três lagoas da ilha e a lagoa do deserto passam pela mesma regra de leito dos rios. Uma antiga queda d'água de nove colunas perto de X=74, Z=1 ficou fora dos contornos das lagoas. A máscara tem apenas dois valores, zero em terra e 62 na água planejada.
-2. `Compiler` injeta a transformação na compilação das density functions, com a seed obtida do contexto da 26.4.1. `Relief` substitui localmente o declive, a profundidade e a previsão da superfície. O grafo original de cavernas continua ativo. A altura alvo influencia esse grafo, então o ar subterrâneo pode divergir da referência vanilla. A última etapa do campo de densidade preserva o leito e suaviza a influência da margem ao longo de 18 blocos. A mistura com o relevo vanilla usa a distância euclidiana à área central, ao longo dos 128 blocos seguintes.
-3. O jogo calcula aquíferos e carvers. `Basin` define a condição da água superficial. `Carvers` protege a camada de suporte. A geração dos minérios, das plantas e das estruturas é nativa. Para preservar o leito, `Geodes` rejeita origens de geodos que poderiam perfurá-lo e `Surface` reserva a água durante a colocação das features. Quando possível, ativa apenas a propriedade waterlogged do estado proposto. O mod não executa rotinas de conserto depois de gerar o chunk.
-4. `Biomes` fornece ao jogo a grade 3D de biomas da v38 em células de 4 blocos, com o detalhamento por bloco a cargo do Minecraft. A grade é mais completa do que o campo bm de relevo.npz, que é 2D. Além do quadrado vale o resolvedor de biomas vanilla. A suavização externa se aplica às alturas. Ainda pode haver mudanças de bioma na borda.
-5. `Anchors` fornece os registros das peças antes de o servidor construir as referências entre chunks. Fora da área central mantém os inícios vanilla, exceto pelos 11 naufrágios fixos e por construções que invadiriam o quadrado. Oito naufrágios externos foram aceitos em terra ou margem rasa. O comando /locate pode consultar a distribuição de estruturas da seed e não refletir os pontos personalizados. Consulte inputs/structures.json para os inícios em X e Z. As caixas em Y de navios, tesouros e iglus podem ser provisórias antes de o jogo assentar as peças.
-6. Os recursos já estão no projeto. O importador opcional `extract.py` lê apenas a v38 original, em modo binário de leitura, para recuperar as peças, os biomas subterrâneos e os contornos das lagoas. O mod funciona sem o mundo antigo. Não há gravador de região, cópia de classes do jogo, listas de rampas ou marcadores de caminhos. O Minecraft atualiza blocos, mapas de altura e iluminação.
-
-## Compilação verificável
-
-Use Linux, Bash, zip, Python 3.12 ou compatível, Java 25 e internet para a primeira compilação. O compilador usado é ECJ 3.44.0. O build usa diretamente os JARs oficiais sem mapeamentos e o Mixin distribuído pelo Fabric Loader. Não exige Gradle, Loom ou Fabric API. Para a bateria completa, reserve cerca de 10 GB de RAM disponíveis e espaço para os mundos temporários.
+No Linux ou no WSL, instale Java 25, Python 3.12, venv, Bash e zip. Abra o terminal na pasta extraída e execute os comandos abaixo. A primeira compilação precisa de internet para as dependências. O código do Minecraft e o servidor não estão no pacote.
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install -r requirements.txt
 bash build.sh
-bash test.sh
+python3 conferir.py
 ```
 
-O build baixa e confere os SHA-256 de dependencies.json e cria Anel_das_Mares_v39.jar. O JAR Inspect.jar em .build/mods é exclusivo do teste. Nunca o instale para jogar. O script test.sh inicia o GameTestServer local sem interface gráfica, em mundos separados. Não sobrescreve runs existente. A saída global é diferente de zero quando algum teste falha. Consulte runs/report para os resultados da sua máquina. O diretório results guarda a execução da entrega.
+O mod sai na raiz como `Anel_das_Mares_v49.jar`. Use esse arquivo em mods. Para iniciar um save novo, copie `inputs/empty` para `saves/Anel_das_Mares_v49`. Preserve o save anterior. Não instale o Inspect.jar, usado só para auditoria. Para apenas jogar, o pacote Fabric já enviado contém o mod e o mundo.
 
-## O que os testes medem
+A compilação padrão usa os dados já preparados e executa verificações locais. O script conferir.py compara os 86 arquivos internos com os da versão distribuída. Datas do ZIP não entram na comparação. Depois de modificar o projeto, diferenças são esperadas.
 
-- Probe.java lê chunks no estágio FULL. Confere cada heightmap persistente com o predicado do próprio jogo e uma varredura vertical. Na execução com Fabric grava os estados completos de todos os blocos e biomas em Y=-64 a 319, mais a grade resolvida. O arquivo de controle vanilla usa o mesmo formato para os blocos e a amostra de biomas.
-- surface.py procura ar, água corrente, contato lateral com ar e vazamento para baixo em toda a área central. O teste estrito também acusa qualquer bloco sem fluido no topo planejado, inclusive troncos, terra e areia de features. locations-E.csv e locations-F.csv identificam os casos. Isso permite distinguir ocupação natural de um buraco. A verificação de emendas sinaliza oito ou mais colunas contíguas com salto residual de pelo menos 12 blocos nas fronteiras internas de regiões. Não é uma prova de ausência de qualquer emenda visual. As quedas isoladas de 12 ou mais blocos são contadas como diagnóstico, incluindo as de exatamente 12, sem remover aberturas vanilla.
-- structures.py exige os 55 inícios com contagem de peças. Verifica materiais característicos, apoio e cobertura de amostras das construções conforme a categoria. Minas e estruturas subterrâneas têm critérios próprios. A amostragem inclui casas, fazendas e acessórios de vila. Não garante acesso a cada porta nem todos os detalhes internos.
-- caves.py mede ar por Y entre -54 e 45, componentes de ar com dois blocos livres ligados pelas faces e minérios com pelo menos uma face adjacente ao ar. Calcula os componentes sobre toda a área. Desconsidera só a camada externa do volume na contagem dos minérios para não perder vizinhos. Os limites em caves.json são tolerâncias de engenharia escolhidas para este projeto e não foram publicados pela Mojang. Cada par é [diferença medida, limite].
-- order.py compara todos os estados, biomas por bloco, amostras e grade resolvida, mais a identidade e o número de peças dos inícios. A ordem E é crescente e F é decrescente. Os 17.011 pedidos cobrem 16.999 chunks distintos, incluindo o centro, os limites e áreas de controle. O CSV compactado lista cada divergência de estado e bioma. Os IDs remetem a states.txt.gz e biomes.txt. Não compara entidades, inventários, ticks futuros ou luz. A verificação independente native_order.py usa 256 chunks vanilla nas duas ordens. Diferenças também no controle mostram que o jogo pode variar. Não demonstram que cada diferença do mod seja inevitável.
-- regression.py contém defeitos sintéticos, incluindo ar simultâneo em Y=16 e Y=62. O teste não usa a máscara grp. Não execute o Python com -O.
+## Onde editar
 
-## Referências técnicas
+- `src/anel` contém as classes Java do gerador. `Relief.java` controla a densidade, `Plan.java` lê as grades e `Anchors.java` posiciona as estruturas. As integrações com o jogo ficam em `src/anel/mixin`.
+- `inputs/relevo.npz` contém as alturas de origem. Os índices são Z + 1024 e X + 1024. `prepare.py` coordena as etapas de relevo e biomas. Há grades intermediárias de versões anteriores porque algumas etapas usam esses dados como referência.
+- `ranges.py` controla o rio, as Badlands e o entorno da vila. `taiga48.py` ajusta a taiga, o litoral e os picos da direita. `iglu49.py` remove um iglu e desloca o que tem porão. Para mudar de novo o local, revise também a área sem árvores em `Trees.java` e as coordenadas dos testes.
+- `inputs/structures46.json` é a base anterior aos ajustes dos iglus. `inputs/structures.json` contém as 54 estruturas finais. Os modelos de posicionamento ficam em `resources/anel`. Os pontos de partida das estruturas podem diferir do centro das construções.
+- `inputs/entrances.json` registra as 16 entradas de caverna. Os controles que preservam os leitos e a costa atuam durante a geração.
 
-- https://www.minecraft.net/pt-br/article/minecraft-java-edition-26-4-1
-- https://www.minecraft.net/en-us/article/minecraft-java-edition-26-4
-- https://www.fabricmc.net/2026/12/08/264.html
-- https://meta.fabricmc.net/v2/versions/loader/26.4.1/0.20.1/server/json
-- As assinaturas específicas dos mixins foram verificadas no JAR oficial do servidor 26.4.1 e exercitadas com o Fabric Loader. O mod depende de APIs internas desta versão, inclusive do contexto anônimo RandomState$1. Não use em outra versão sem revisar essas assinaturas.
+Após editar o relevo ou os scripts, execute `bash build.sh --rebuild`. Esse comando recalcula os recursos locais antes de compilar. Os testes de regressão incluem limites e posições da v49. Se mudar o projeto deliberadamente, revise os critérios correspondentes.
+
+## Testes opcionais
+
+`bash test.sh` inicia uma bateria pesada em servidores locais, com comparação vanilla e duas ordens de carregamento. Reserve uma pasta nova e cerca de 10 GB de RAM disponíveis. A pasta runs guarda os resultados. A suíte devolve código diferente de zero em caso de falha. A ordem de carregamento já produziu diferenças de decoração e minérios em versões anteriores. As referências históricas em results não são resultados da v49.
+
+A preparação de recursos, a compilação e a comparação dos 86 arquivos foram verificadas nesta entrega. A suíte completa de geração não foi repetida. O verificador `tests/iglus.py` usa os dados extraídos pelo auditor para conferir os dois iglus, o porão e as antigas posições. Execute `python3 tests/iglus.py runs/EE` depois de gerar os dados. Para renderizar uma vista aérea com g++ e ImageMagick, use `bash preview/render.sh runs/EE imagens`.

@@ -1,0 +1,23 @@
+{
+ "-8": {
+  "columns": 39687,
+  "areas": 187,
+  "largest": 8621
+ },
+ "-14": {
+  "columns": 27720,
+  "areas": 96,
+  "largest": 7640
+ },
+ "-20": {
+  "columns": 19493,
+  "areas": 56,
+  "largest": 6909
+ },
+ "-30": {
+  "columns": 11174,
+  "areas": 31,
+  "largest": 5601
+ },
+ "wide_to_minus20": 58968
+}

@@ -7,13 +7,28 @@ import static anel.Plan.*;
 
 // Runtime graph only. Vanilla retains ownership of its serialized registries.
 public record Relief(int mode,DensityFunction original) implements DensityFunction {
-    public static final int SLOPE=1, TOP=2, DEPTH=3, FINAL=4;
+    public static final int SLOPE=1, TOP=2, DEPTH=3, FINAL=4, ENTRANCES=5, SPAGHETTI=6, CHEESE=7, NOODLE=8;
+    private static final float LOW=.115f, ALPINE=.035f, DETAIL=.014f, TUNNEL=.035f;
+    private static final float SHAFT_CHEESE=.226f, SHAFT_BIAS=.024f;
+    private static final float MEGA_CAVE_SOFT_CAP=-0.18f;
+    // Smooth horizontal support mapped from the prior seed. Depth varies with
+    // both terrain noise and world coordinates, with no universal floor level.
+    static float neck(int i,int x,int y,int z){
+        if(y< -37||y>30||shaft(i)==0f)return 0f;
+        float warp=value3(x/26f+31.2f,2.8f,z/26f-6.2f);
+        float local=y+4f+warp*9f;
+        float span=1f-smoothstep((Math.abs(local)-2f)/13f);
+        float variation=value3(x/14f+3.7f,y/11f-8.5f,z/14f+.4f);
+        return shaft(i)*span*(.90f+.50f*variation);
+    }
     private static final float SURFACE_SLOPE=0.115f;
     private static final float CAVE_DEPTH_START=3f;
     private static final float CAVE_DEPTH_BLEND=18f;
-    private static final float CAVE_NOISE_AMP=0.85f;
-    private static final float CAVE_SLOPE_MIN=0.058f;
-    private static final float CAVE_SLOPE_SPAN=0.052f;
+    private static final float CAVE_NOISE_AMP=0.80f;
+    private static final float CAVE_SLOPE_MIN=0.056f;
+    private static final float CAVE_SLOPE_SPAN=0.050f;
+    private static final float ENTRANCE_SEAL=0.35f;
+    private static final float SPAGHETTI_MIN=-0.38f;
 
     private static float smoothstep(float t){
         float c=Math.clamp(t,0f,1f);
@@ -42,13 +57,28 @@ public record Relief(int mode,DensityFunction original) implements DensityFuncti
         return y0+fz*(y1-y0);
     }
     private static float fbm3(int x,int y,int z){
-        return value3(x/40f,y/24f,z/40f)*0.55f
-              +value3(x/18f,y/12f,z/18f)*0.30f
-              +value3(x/9f, y/7f, z/9f )*0.15f;
+        // Domain-warp coordinates so tunnels & walls curve organically instead of running straight.
+        float wx=value3(x/56f+11.3f,y/36f-4.1f,z/56f+7.9f)*14f;
+        float wz=value3(x/56f-6.7f,y/36f+9.2f,z/56f-3.5f)*14f;
+        float wy=value3(x/64f+2.4f,y/28f+6.8f,z/64f-8.1f)*6f;
+        float px=x+wx,py=y+wy,pz=z+wz;
+        return value3(px/40f,py/24f,pz/40f)*0.55f
+              +value3(px/18f,py/12f,pz/18f)*0.30f
+              +value3(px/9f, py/7f, pz/9f )*0.15f;
     }
     private static float slopeFactor(int x,int z){
-        float n=0.5f+0.5f*(value3(x/96f,0f,z/96f)*0.7f+value3(x/42f,17f,z/42f)*0.3f);
+        float wx=value3(x/80f+5.2f,0f,z/80f-3.4f)*20f;
+        float wz=value3(x/80f-7.1f,13f,z/80f+4.6f)*20f;
+        float n=0.5f+0.5f*(value3((x+wx)/96f,0f,(z+wz)/96f)*0.7f+value3((x+wx)/42f,17f,(z+wz)/42f)*0.3f);
         return CAVE_SLOPE_MIN+CAVE_SLOPE_SPAN*Math.clamp(n,0f,1f);
+    }
+    private static float macroCaveField(int x,int y,int z){
+        // Warped 3D macro field creates occasional dramatic grand chambers mixed with tight winding caves.
+        float wx=value3(x/120f-2.3f,y/60f+4.5f,z/120f+1.7f)*26f;
+        float wz=value3(x/120f+6.1f,y/60f-3.2f,z/120f-5.9f)*26f;
+        float px=x+wx,pz=z+wz;
+        return value3(px/92f+3.1f,y/46f-1.7f,pz/92f+5.3f)*0.65f
+              +value3(px/38f-4.2f,y/26f+2.9f,pz/38f-2.1f)*0.35f;
     }
     public static class Rewrite implements DfRewriteRule {
         private final Map<DensityFunction,DensityFunction> seen=new IdentityHashMap<>();
@@ -60,8 +90,13 @@ public record Relief(int mode,DensityFunction original) implements DensityFuncti
                 case "minecraft:overworld/preliminary_surface_level" -> TOP;
                 case "minecraft:overworld/depth" -> DEPTH;
                 case "minecraft:overworld/final_density" -> FINAL;
+                case "minecraft:overworld/caves/entrances" -> ENTRANCES;
+                case "minecraft:overworld/caves/spaghetti_2d" -> SPAGHETTI;
+                case "minecraft:overworld/caves/noodle" -> NOODLE;
                 default -> 0;
             }:0;
+            if(f instanceof net.minecraft.world.level.levelgen.densityfunction.generator.NoiseFunction n
+                &&n.noise().getRegisteredName().equals("minecraft:cave_cheese"))mode=CHEESE;
             DensityFunction result=mode==0?f.rewriteChildren(this):
                 new Relief(mode,mode==FINAL?f.rewriteChildren(this):f);
             seen.put(f,result);
@@ -83,12 +118,63 @@ public record Relief(int mode,DensityFunction original) implements DensityFuncti
             if(fade>=1)return v;
             int i=index(edge(x),edge(z));
             float dh=h(i)+.5f-y;
+            if(mode==CHEESE)return v+(1-fade)*((center?neck(i,x,y,z)*SHAFT_CHEESE:0f)+LOW+(ALPINE-LOW)*peak(i)*smoothstep((dh-25)/32));
+            if(mode==NOODLE)return v-(1-fade)*TUNNEL*smoothstep((dh-14)/19);
+            if(mode==ENTRANCES){
+                // Minimal necessary cave entrances in painted zones; full connectivity deep underground.
+                float allow=entranceMask(edge(x),edge(z));
+                float deepConnector=smoothstep((dh-10f)/14f);
+                float weight=Math.max(allow,deepConnector);
+                float capped=Math.max(v,-0.55f);
+                float gated=ENTRANCE_SEAL+weight*(capped-ENTRANCE_SEAL);
+                return gated+fade*(v-gated);
+            }
+            if(mode==SPAGHETTI){
+                // Prevent spaghetti tunnels from carving overly huge trenches or slicing un-painted surfaces.
+                float allow=entranceMask(edge(x),edge(z));
+                float seal=smoothstep((18-dh)/10)*smoothstep(1-allow/.32f);
+                float sealed=v+seal*(Math.max(v,.35f)-v);
+                float local=Math.max(sealed,SPAGHETTI_MIN);
+                return local+fade*(v-local);
+            }
             if(mode==FINAL){
-                // Resolve sub-cell coastline detail after vanilla's 4x8x4 interpolation.
-                // Keep the entire vanilla density (including caves) below the bed buffer.
-                if(near(i)==0||dh>GUARD+3)return v;
-                float k=smoothstep((GUARD+3-dh)/3f)*(1-fade)*(near(i)/255f);
-                return v+k*(Math.clamp(dh*.09f,-.4f,.4f)-v);
+                // Only the approach to each existing cave is custom. Work in the
+                // density field, keeping a load-bearing floor and free headroom.
+                int foot=feet(i);
+                if(center&&foot>0){
+                    if(y>=foot&&y<=roof(i))return Math.min(v,-.22f);
+                    if(y<foot&&y>=foot-2&&dh>0)return Math.max(v,.27f);
+                }
+                if(dh< -6||y<=-58)return v;
+                float coast=near(i)/255f*smoothstep((GUARD+3-dh)/3);
+                float lid=0;
+                if(dh<16){
+                    float allow=smoothstep((entranceMask(edge(x),edge(z))-.12f)/.34f);
+                    lid=(1-allow)*smoothstep((16-dh)/11)*smoothstep((dh+6)/6);
+                }
+                float out=v+Math.max(lid,coast)*(Math.clamp(dh*.09f,-.4f,.4f)-v);
+                // Shrink oversized underground cavities smoothly across all open rock/air (not just the thin shell).
+                if(dh>8){
+                    float deep=smoothstep((dh-8)/14f);
+                    float macro=macroCaveField(x,y,z);
+                    float biomeTrim=caveTrimAt(edge(x),y,edge(z));
+                    float detail=value3(x*.17f+macro,y*.21f,z*.17f-macro)*DETAIL;
+                    if(out<0f){
+                        // Push deeply negative cheese voids back up toward natural chamber sizes
+                        float trim=Math.max(0f,biomeTrim+macro*.016f);
+                        out+=deep*(trim+detail*smoothstep((.12f-Math.abs(out))/.08f));
+                        // Soft cap against gigantic empty super-caverns (keeps Deep Dark intact)
+                        if(out<MEGA_CAVE_SOFT_CAP&&!isDeepDark(edge(x),y,edge(z))){
+                            float excess=MEGA_CAVE_SOFT_CAP-out;
+                            out=MEGA_CAVE_SOFT_CAP-excess*0.32f;
+                        }
+                    }else if(out<.12f){
+                        out+=deep*smoothstep((.12f-out)/.08f)*(Math.max(0f,biomeTrim+macro*.012f)+detail);
+                    }
+                }
+                if(center&&dh>24&&out<.08f&&shaft(i)>0f)
+                    out+=SHAFT_BIAS*neck(i,x,y,z)*smoothstep((.08f-out)/.08f);
+                return out+fade*(v-out);
             }
             float local;
             if(mode==TOP){
@@ -120,7 +206,7 @@ public record Relief(int mode,DensityFunction original) implements DensityFuncti
             vanilla.sampleVolume(ctx,buf,vol);
             for(int ix=0;ix<vol.sizeX();ix++)for(int iz=0;iz<vol.sizeZ();iz++){
                 int x=vol.blockX(ix),z=vol.blockZ(iz);
-                if((!inside(x,z)&&fade(x,z)>=1f)||(mode==FINAL&&near(index(edge(x),edge(z)))==0))continue;
+                if(!inside(x,z)&&fade(x,z)>=1f)continue;
                 for(int iy=0;iy<vol.sizeY();iy++){
                     int j=vol.indexUnchecked(ix,iy,iz);
                     buf.set(j,change(buf.get(j),x,vol.blockY(iy),z));

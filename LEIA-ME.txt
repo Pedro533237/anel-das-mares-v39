@@ -1,0 +1,24 @@
+Anel das Marés v49 • Minecraft Java 26.4.1 • Fabric Loader 0.20.1 • Java 25
+Seed 26427022 • Sobrevivência
+
+Feche o jogo e use uma instância separada do Fabric. Retire o JAR antigo
+do Anel, guarde o save anterior e copie as pastas mods e saves deste ZIP
+para a pasta da instância. Abra Anel das Marés v49. Mantenha o mod instalado.
+Os chunks são criados durante a exploração. Use o mundo novo incluído,
+pois áreas já visitadas de outros mundos não se atualizam automaticamente.
+
+Pontos para visitar em X, Z
+Praia de areia ao norte          −150, −807
+Nascente na taiga                −168, −716
+Fim do rio                       −298, −491
+Cume nevado da direita            −84, −552
+Vila nevada                      −480, −560
+Iglu e enseada congelada         −173, −428
+
+Iglu com porão na mata nevada    −283, −667
+
+A área personalizada tem 54 estruturas fixas. Há dois iglus, um na praia
+e outro no limite da taiga nevada com Grove. O segundo tem cama em Y 92
+e porão com baú em Y 68. Os dois antigos locais na taiga normal ficaram
+sem iglu. Fora da área personalizada o jogo pode gerar outros naturalmente.
+

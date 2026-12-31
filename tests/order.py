@@ -15,7 +15,7 @@ def compare(one,two,out):
     chunks=cells()
     for world in (a,b):
         if set(world.d.glob('*.bin'))!={world.d/f'{x}_{z}.bin' for x,z in chunks}:raise ValueError('chunk coverage')
-    with gzip.open(out/'differences.csv.gz','wt') as file:
+    with gzip.open(out/'differences.csv.gz','wt',compresslevel=3) as file:
         writer=csv.writer(file)
         writer.writerow(['kind','x','y','z','direct','inverse'])
         for x,z in sorted(chunks):

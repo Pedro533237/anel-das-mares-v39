@@ -20,7 +20,7 @@ def check(path,out):
     starts={tuple(line.split()[:4]) for line in (d.d/'starts.tsv').read_text().splitlines()}
     expected={(str(x//16),str(z//16),n,str(len(b))) for n,x,z,b in planned}
     extra=[s for s in starts-expected if -64<=int(s[0])<64 and -64<=int(s[1])<64]
-    if len(expected)!=55 or extra or expected-starts:raise ValueError([len(expected),extra,expected-starts])
+    if len(expected)!=54 or extra or expected-starts:raise ValueError([len(expected),extra,expected-starts])
     rows=[]
     errors=[];inland=[]
     for name,x,z,boxes in planned:

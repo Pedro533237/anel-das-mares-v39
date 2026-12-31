@@ -1,0 +1,27 @@
+ANEL DAS MARÉS v49 — ESTRUTURAS DO SUBSOLO (coordenadas reais)
+Seed: 26427022
+
+IMPORTANTE: o comando /locate do Minecraft consulta a distribuição vanilla da seed
+e NÃO reflete as estruturas fixas posicionadas por Anchors.java (resources/anel/starts.txt).
+Por isso, use /tp para as coordenadas abaixo:
+
+Estrutura          X      Y (faixa)     Z      Peças
+-----------------------------------------------------
+ancient_city      -272   -52 .. -22   -512       90
+trail_ruins       -240    58 ..  86   -352       16
+mineshaft (1)      384   -48 .. -26   -400      109
+mineshaft (2)     -624   -46 .. -19   -272      132
+stronghold        -560   -28 ..   2    272      198
+mineshaft_mesa     432    57 ..  74    512       78
+trial_chambers     240   -43 ..  34    560      243
+
+Dica de teste:
+- /tp @s -272 -40 -512   (Ancient City)
+- /tp @s -560 -15 272    (Stronghold)
+- /tp @s 240 0 560       (Trial Chambers)
+- /tp @s 384 -35 -400    (Mineshaft 1)
+- /tp @s -624 -35 -272   (Mineshaft 2)
+- /tp @s 432 65 512      (Mineshaft Mesa)
+- /tp @s -240 70 -352    (Trail Ruins)
+
+Nota: todos os 54 arquivos .nbt em resources/anel/ conferem com starts.txt (0 divergências).

@@ -1,1 +1,1 @@
-{"schemaVersion":1,"id":"anel_mares","version":"39.0.0","name":"Anel das Marés","environment":"*","mixins":["anel.mixins.json"],"depends":{"fabricloader":">=0.20.1","minecraft":"26.4.1","java":">=25"}}
+{"schemaVersion": 1, "id": "anel_mares", "version": "49.0.0", "name": "Anel das Mar\u00e9s", "environment": "*", "mixins": ["anel.mixins.json"], "depends": {"fabricloader": ">=0.20.1", "minecraft": "26.4.1", "java": ">=25"}}

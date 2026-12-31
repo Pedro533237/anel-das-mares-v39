@@ -35,7 +35,7 @@ public class Probe {
  var init=GameTestServer.class.getDeclaredMethod("initServer");init.setAccessible(true);init.invoke(server);
  var lvl=server.overworld();var source=lvl.getChunkSource();
  System.out.println("SEED "+lvl.getSeed());
- if(lvl.getSeed()!=26427022L)throw new IllegalStateException("seed");
+ if(lvl.getSeed()!=Long.getLong("anel.expectedSeed",26427022L))throw new IllegalStateException("seed");
  Path dir=Path.of(args[1]);Files.createDirectories(dir);
  var types=Arrays.stream(Heightmap.Types.values()).filter(t->t.keepAfterWorldgen()).toList();
  try(var out=Files.newBufferedWriter(dir.resolve("states.txt"))){
@@ -48,7 +48,7 @@ public class Probe {
  }}
  int count=0,errors=0;long start=System.nanoTime();
  var future=source.getClass().getDeclaredMethod("getChunkFutureMainThread",int.class,int.class,ChunkStatus.class,boolean.class);future.setAccessible(true);
- var status=ChunkStatus.FULL;
+ var status=Boolean.getBoolean("anel.terrainOnly")?ChunkStatus.TERRAIN:ChunkStatus.FULL;
  try(var height=new PrintWriter(dir.resolve("height.tsv").toFile());
  var structures=new PrintWriter(dir.resolve("starts.tsv").toFile())){
  var registry=lvl.registryAccess().lookupOrThrow(Registries.STRUCTURE);
@@ -66,7 +66,7 @@ public class Probe {
  var c=source.getChunk(x,z,status,true);
  for(var e:c.getAllStarts().entrySet())if(!e.getValue().getPieces().isEmpty()){
  var st=e.getValue();structures.println(x+" "+z+" "+registry.getKey(e.getKey()).getPath()+" "+st.getPieces().size()+" "+st.getBoundingBox());}
- for(var t:types){
+ if(status==ChunkStatus.FULL)for(var t:types){
  var h=c.getHeightmap(t);
  for(int j=0;j<16;j++)for(int i=0;i<16;i++){
  int k=319;

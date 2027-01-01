@@ -117,3 +117,6 @@ assets={p.relative_to(res).as_posix():p.read_bytes() for p in (res/'anel').iterd
 change(assets)
 relocate(root,assets)
 for k,v in assets.items():(res/k).write_bytes(v)
+
+from margem import aplicar
+aplicar(res/'anel',res/'anel')

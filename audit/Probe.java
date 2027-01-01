@@ -94,6 +94,7 @@ public class Probe {
  System.out.println("row "+z+" count "+count+" "+((System.nanoTime()-start)/1e9)+"s loaded "+source.getLoadedChunksCount()+" errors "+errors);
  }}
  }
+ if(Boolean.getBoolean("anel.export"))source.save(true);
  System.exit(errors==0?0:1);
  }catch(Throwable e){e.printStackTrace();System.exit(1);}
  }

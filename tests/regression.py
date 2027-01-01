@@ -52,8 +52,44 @@ print('OK - 16 disjoint dry approaches with headroom')
 def bytes_grid(p,shape):
  with gzip.open(p,'rb') as f:return np.frombuffer(f.read(),'u1').reshape(shape)
 res=root/'resources/anel'
+from margem import ler,BASE,DEST,FRIOS,NUCLEOS
+anterior,agua,borda=ler(BASE,'plan').astype('i2')
+assert np.array_equal(agua,w) and np.array_equal(borda,plan()[2])
+assert np.array_equal(h[w>0],anterior[w>0])
+z,x=np.where(h!=anterior)
+assert ((x>=1024+196)&(x<=1024+486)&(z>=1024-255)&(z<=1024-130)).all()
+assert not np.any((h!=anterior)&active)
+assert np.array_equal(h[0:710,:],anterior[:710,:])
+for axis in (0,1):
+ assert np.abs(np.diff(h.astype(int),axis=axis))[np.diff(h!=anterior,axis=axis)|np.take(h!=anterior,range(2047),axis=axis)].max()<=4
+for _,_,_,boxes in planned:
+ for a,b,c,d,e,f in boxes:
+  if e>=40 and -1024<=a<=d<1024 and -1024<=c<=f<1024:
+   idx=np.s_[c+1024:f+1025,a+1024:d+1025]
+   assert np.array_equal(h[idx],anterior[idx])
+atual=ler(DEST,'quart')
+assert np.array_equal(atual[:25],ler(BASE,'quart')[:25])
+nomes=(res/'names.txt').read_text().splitlines()
+neve=np.isin(atual[31],[nomes.index('minecraft:'+n) for n in FRIOS])
+massas,total=nd.label(neve)
+assert total==4 and len({massas[(z+1024)//4,(x+1024)//4] for x,z in NUCLEOS})==4
+def bioma(x,z):
+ return nomes[atual[31,(z+1024)//4,(x+1024)//4]]
+assert bioma(-560,-500)=='minecraft:snowy_taiga'
+assert bioma(-170,-660)==bioma(-350,-460)==bioma(-300,-240)=='minecraft:taiga'
+corpos,_=nd.label(w>0,np.ones((3,3)))
+interno=corpos==corpos[1024,1224]
+assert not interno[0,0] and not interno[1024-201,1024+500]
+zona=ler(DEST,'zone')[0]
+brejos,_=nd.label((zona==36)&(w==0))
+alvo=brejos[1024-192,1024+363]
+assert alvo and np.sum((brejos==alvo)&nd.binary_dilation(interno))>=40
+assert np.sum((brejos==alvo)&(ler(BASE,'zone')[0]==36))>=500
+print('OK - águas e leitos v49, neve nas quatro serras, pântano ligado à margem')
+# Reexecuta também os testes históricos no terreno de origem da v49.
+h=anterior
 old=bytes_grid(root/'inputs/biomes45.gz',(96,512,512))
-new=bytes_grid(res/'quart.gz',old.shape)
+new=bytes_grid(BASE/'quart.gz',old.shape)
 q,j,i=np.nonzero(old!=new)
 assert len(q) and q.min()>=0
 def local(x,z):

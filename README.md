@@ -1,6 +1,12 @@
-# Anel das Marés v49
+# Anel das Marés v54
 
 Projeto do gerador para Minecraft Java 26.4.1, Fabric Loader 0.20.1, Java 25 e seed 26427022. A área central mede 2048 × 2048 blocos. O JAR contém o plano do mundo. O jogo gera os chunks durante a exploração. A compilação é feita com ECJ e Bash.
+
+## Jogar
+
+Baixe [Anel_das_Mares_v54.jar](dist/Anel_das_Mares_v54.jar) nesta branch ou use o JAR do pacote Fabric. Coloque somente a versão 54 do mod em `mods`. Use o novo save ou copie `inputs/empty` para `saves/Anel_das_Mares_v54`. Guarde o mundo anterior. Chunks já visitados mantêm o terreno antigo.
+
+A taiga nevada fica em X −560, Z −500 e o vale de taiga normal em X −170, Z −660. O pântano chega à costa interna sem abrir um canal no terreno. O mod mantém as cavernas da revisão do Antigravity e as 54 estruturas planejadas. A busca por `/locate` pode indicar posições da seed original. Consulte [ESTRUTURAS_SUBSOLO.txt](ESTRUTURAS_SUBSOLO.txt) para os pontos verificados no save distribuído.
 
 ## Compilar sem gerar o mundo
 
@@ -14,7 +20,7 @@ bash build.sh
 python3 conferir.py
 ```
 
-O mod sai na raiz como `Anel_das_Mares_v49.jar`. Use esse arquivo em mods. Para iniciar um save novo, copie `inputs/empty` para `saves/Anel_das_Mares_v49`. Preserve o save anterior. Não instale o Inspect.jar, usado só para auditoria. Para apenas jogar, o pacote Fabric já enviado contém o mod e o mundo.
+O mod sai na raiz como `Anel_das_Mares_v54.jar`. Use esse arquivo em mods. Para iniciar um save novo, copie `inputs/empty` para `saves/Anel_das_Mares_v54`. Preserve o save anterior. Não instale o Inspect.jar, usado só para auditoria. Para apenas jogar, o pacote Fabric já enviado contém o mod e o mundo.
 
 A compilação padrão usa os dados já preparados e executa verificações locais. O script conferir.py compara os 86 arquivos internos com os da versão distribuída. Datas do ZIP não entram na comparação. Depois de modificar o projeto, diferenças são esperadas.
 
@@ -26,10 +32,12 @@ A compilação padrão usa os dados já preparados e executa verificações loca
 - `inputs/structures46.json` é a base anterior aos ajustes dos iglus. `inputs/structures.json` contém as 54 estruturas finais. Os modelos de posicionamento ficam em `resources/anel`. Os pontos de partida das estruturas podem diferir do centro das construções.
 - `inputs/entrances.json` registra as 16 entradas de caverna. Os controles que preservam os leitos e a costa atuam durante a geração.
 
-Após editar o relevo ou os scripts, execute `bash build.sh --rebuild`. Esse comando recalcula os recursos locais antes de compilar. Os testes de regressão incluem limites e posições da v49. Se mudar o projeto deliberadamente, revise os critérios correspondentes.
+A v54 preserva a hidrografia da v49 e usa os arquivos Java da revisão `7351b6d` do Antigravity. Para reproduzir os ajustes locais da v54, edite `margem.py` e execute `bash build.sh --rebuild`. O script parte das grades preservadas em `inputs/v49`. O ajuste restaura a taiga nevada da v52 no sopé oeste, mantém a taiga normal no vale, remove neve isolada e estende o pântano pela faixa seca até o oceano central. As alturas de leito e as posições de água são comparadas bloco a bloco com a v49. Para refazer também as etapas históricas, use `python3 prepare.py` e depois `bash build.sh`.
 
 ## Testes opcionais
 
-`bash test.sh` inicia uma bateria pesada em servidores locais, com comparação vanilla e duas ordens de carregamento. Reserve uma pasta nova e cerca de 10 GB de RAM disponíveis. A pasta runs guarda os resultados. A suíte devolve código diferente de zero em caso de falha. A ordem de carregamento já produziu diferenças de decoração e minérios em versões anteriores. As referências históricas em results não são resultados da v49.
+`bash test.sh` inicia uma bateria pesada em servidores locais, com comparação vanilla e duas ordens de carregamento. Reserve uma pasta nova e cerca de 10 GB de RAM disponíveis. A pasta runs guarda os resultados. A suíte devolve código diferente de zero em caso de falha. A ordem de carregamento já produziu diferenças de decoração e minérios em versões anteriores. As referências históricas em results não são resultados da v54.
 
 A preparação de recursos, a compilação e a comparação dos 86 arquivos foram verificadas nesta entrega. A suíte completa de geração não foi repetida. O verificador `tests/iglus.py` usa os dados extraídos pelo auditor para conferir os dois iglus, o porão e as antigas posições. Execute `python3 tests/iglus.py runs/EE` depois de gerar os dados. Para renderizar uma vista aérea com g++ e ImageMagick, use `bash preview/render.sh runs/EE imagens`.
+
+A verificação curta desta entrega está em `tests/amostra54.py`. Use `bash amostra.sh` para gerar uma nova amostra com o servidor de teste e o mod desta versão. O mapa em planta representa as grades de bioma e altitude. Para reproduzi-lo com Pillow instalado, execute `python3 mapa.py mapa.png`.

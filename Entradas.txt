@@ -1,4 +1,4 @@
-ANEL DAS MARÉS   /   v49   •   ENTRADAS DE CAVERNAS
+ANEL DAS MARÉS   /   v54   •   ENTRADAS DE CAVERNAS
 
 Coordenadas dos pés em X, Y, Z. 
 A segunda posição marca a extremidade da descida, já na caverna.

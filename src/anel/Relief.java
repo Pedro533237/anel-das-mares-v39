@@ -44,7 +44,7 @@ public record Relief(int mode,DensityFunction original) implements DensityFuncti
         h^=h>>>31;
         return ((h>>>40)*(1f/(1<<23)))-1f;
     }
-    private static float value3(float x,float y,float z){
+    static float value3(float x,float y,float z){
         int ix=(int)Math.floor(x),iy=(int)Math.floor(y),iz=(int)Math.floor(z);
         float fx=smoothstep(x-ix),fy=smoothstep(y-iy),fz=smoothstep(z-iz);
         float c000=hash3(ix,iy,iz),     c100=hash3(ix+1,iy,iz);
@@ -117,7 +117,8 @@ public record Relief(int mode,DensityFunction original) implements DensityFuncti
             float fade=center?0:fade(x,z);
             if(fade>=1)return v;
             int i=index(edge(x),edge(z));
-            float dh=h(i)+.5f-y;
+            int floor=center?h(i):OuterOcean.bed(x,z);
+            float dh=floor+.5f-y;
             if(mode==CHEESE)return v+(1-fade)*((center?neck(i,x,y,z)*SHAFT_CHEESE:0f)+LOW+(ALPINE-LOW)*peak(i)*smoothstep((dh-25)/32));
             if(mode==NOODLE)return v-(1-fade)*TUNNEL*smoothstep((dh-14)/19);
             if(mode==ENTRANCES){
@@ -145,6 +146,8 @@ public record Relief(int mode,DensityFunction original) implements DensityFuncti
                     if(y>=foot&&y<=roof(i))return Math.min(v,-.22f);
                     if(y<foot&&y>=foot-2&&dh>0)return Math.max(v,.27f);
                 }
+                if(!center && dh<=GUARD && fade==0f)
+                    return Math.clamp(dh*.09f,-.4f,.4f);
                 if(dh< -6||y<=-58)return v;
                 float coast=near(i)/255f*smoothstep((GUARD+3-dh)/3);
                 float lid=0;
@@ -178,10 +181,10 @@ public record Relief(int mode,DensityFunction original) implements DensityFuncti
             }
             float local;
             if(mode==TOP){
-                local=h(i)+.5f;
+                local=floor+.5f;
             }else if(mode==DEPTH){
                 float t=smoothstep((dh-CAVE_DEPTH_START)/CAVE_DEPTH_BLEND);
-                float effDh=t<=0f?dh:Math.max(dh*0.55f,dh+t*(hs(i)-h(i)));
+                float effDh=t<=0f?dh:Math.max(dh*0.55f,dh+t*(center?hs(i)-floor:0));
                 local=effDh/128f;
             }else{
                 // Preserve exact surface shape while restoring organic 3D noise and varying
@@ -190,7 +193,7 @@ public record Relief(int mode,DensityFunction original) implements DensityFuncti
                 if(t<=0f){
                     local=dh*SURFACE_SLOPE;
                 }else{
-                    float effDh=Math.max(dh*0.55f,dh+t*(hs(i)-h(i)));
+                    float effDh=Math.max(dh*0.55f,dh+t*(center?hs(i)-floor:0));
                     float slope=SURFACE_SLOPE+t*(slopeFactor(x,z)-SURFACE_SLOPE);
                     float organic=fbm3(x,y,z)*CAVE_NOISE_AMP*t*smoothstep((dh-5f)/12f);
                     local=effDh*slope+organic;

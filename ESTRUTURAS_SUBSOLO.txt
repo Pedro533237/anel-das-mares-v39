@@ -1,10 +1,10 @@
-Anel das Marés v54 • Seed 26427022 • Java 26.4.1
+Anel das Marés v55 • Seed 26427022 • Java 26.4.1
 
 Pontos de visita no save incluído. O servidor encontrou piso e dois blocos
 livres nesses pontos. As posições diferem da origem das estruturas.
 Use o modo espectador para inspecionar o subsolo. Os comandos exigem permissão.
 
-Cidade ancestral      /tp @s -271 -35 -513
+Cidade ancestral      /tp @s -272 -35 -514
 Ruínas de trilha      /tp @s -252 81 -350
 Mina leste            /tp @s 385 -35 -386
 Mina oeste            /tp @s -631 -26 -273

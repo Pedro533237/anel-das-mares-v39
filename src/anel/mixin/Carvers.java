@@ -1,5 +1,6 @@
 package anel.mixin;
 import anel.Plan;
+import anel.OuterOcean;
 import java.util.Set;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.*;
@@ -22,7 +23,7 @@ abstract class Carvers {
         var mask=ret.getReturnValue();
         if(mask==null||rs.seed()!=Plan.SEED||!((NoiseBasedChunkGenerator)(Object)this).stable(NoiseGeneratorSettings.OVERWORLD))return;
         int x0=chunk.getPos().getMinBlockX(),z0=chunk.getPos().getMinBlockZ();
-        if(x0>=-Plan.HALF-Plan.BLEND&&x0<Plan.HALF+Plan.BLEND&&z0>=-Plan.HALF-Plan.BLEND&&z0<Plan.HALF+Plan.BLEND)mask.applyFilter((x,y,z)->{
+        if(OuterOcean.distance(x0,z0)<OuterOcean.END+16)mask.applyFilter((x,y,z)->{
             int bx=x+x0,bz=z+z0;
             int ex=Plan.edge(bx),ez=Plan.edge(bz);
             int i=Plan.index(ex,ez);
@@ -30,7 +31,7 @@ abstract class Carvers {
             int foot=Plan.feet(i);
             if(foot>0&&y>=foot-2&&y<foot)return false;
             float proximity=(Plan.near(i)/255f)*(1f-fade);
-            int hv=Plan.h(i);
+            int hv=Plan.inside(bx,bz)?Plan.h(i):OuterOcean.bed(bx,bz);
             // 1) Never carve the water bed or shoreline buffer
             if(proximity>0f&&y>=hv-Plan.GUARD+16*(1-proximity)*(1-proximity))return false;
             // 2) WorldPainter-style gate: ravines & classic caves only breach the surface in painted zones

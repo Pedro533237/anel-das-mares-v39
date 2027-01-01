@@ -1,9 +1,9 @@
-Anel das Marés v54 • Minecraft Java 26.4.1 • Fabric Loader 0.20.1 • Java 25
+Anel das Marés v55 • Minecraft Java 26.4.1 • Fabric Loader 0.20.1 • Java 25
 Seed 26427022 • Sobrevivência
 
 Feche o jogo e use uma instância separada do Fabric. Retire o JAR antigo
 do Anel, guarde o save anterior e copie as pastas mods e saves deste ZIP
-para a pasta da instância. Abra Anel das Marés v54. Mantenha o mod instalado.
+para a pasta da instância. Abra Anel das Marés v55. Mantenha o mod instalado.
 Os chunks são criados durante a exploração. Use o mundo novo incluído,
 pois áreas já visitadas de outros mundos não se atualizam automaticamente.
 
@@ -22,7 +22,7 @@ e outro no limite da taiga nevada com Grove. O segundo tem cama em Y 92
 e porão com baú em Y 68. Os dois antigos locais na taiga normal ficaram
 sem iglu. Fora da área personalizada o jogo pode gerar outros naturalmente.
 
-A v54 restaura a taiga nevada no sopé oeste e mantém a taiga normal no vale.
+A v54 restaurou a taiga nevada no sopé oeste e mantém a taiga normal no vale.
 As cavernas usam o código do Antigravity. O pântano chega à margem leste do oceano central em terra firme.
 Os rios, as ilhas e os leitos mantêm as posições da v49. A faixa isolada
 de neve ao sul da serra voltou a ser taiga normal.
@@ -34,5 +34,25 @@ Taiga ao sul da serra           −300, −240
 
 O servidor já gerou o entorno do spawn e as áreas verificadas. Outros
 chunks são gerados durante a exploração. Para visitar as estruturas fixas,
-consulte ESTRUTURAS_SUBSOLO.txt. Na v49 e na v54, a busca por /locate pode
+consulte ESTRUTURAS_SUBSOLO.txt. Na v55, a busca por /locate pode
 apontar para outros locais da seed.
+
+Oceano externo na v55
+O miolo de 2048 × 2048 continua no mesmo lugar. O oceano externo chega a
+±2040 em X e Z, inclusive nos cantos. Entre 2040 e 2168 em módulo, o
+relevo retorna gradualmente ao gerador da seed. Os 11 naufrágios externos
+mantêm X e Z e agora ficam submersos. Há gelo nas águas polares.
+
+Para servidor Fabric com o Chunky instalado no mundo principal, use no jogo
+/chunky shape square
+/chunky center 0 0
+/chunky radius 2176
+/chunky start
+
+No console, omita a barra inicial. A pré-geração é opcional. O save incluído
+só contém áreas amostradas pelo servidor. Usar o Chunky sobre chunks já
+gerados pela v54 não troca o terreno deles. Guarde uma cópia do mundo antigo.
+
+Na amostra além da transição, os 60 chunks tinham os mesmos biomas do
+controle vanilla. Em 47 deles houve diferenças de blocos. O mod não garante
+igualdade bloco a bloco com um mundo gerado em outra execução.

@@ -6,7 +6,7 @@ def check(path,out):
     rows={};failed=False
     for vertical in [False,True]:
         for sign in [-1,1]:
-            edge=1023 if sign>0 else -1024
+            edge=2040*sign
             first,last=sorted([edge-15*sign,edge+160*sign])
             a=d.region(*((-16,first,31,last) if vertical else (first,-16,last,31)),0,319)
             t=319-np.argmax(ground[a][::-1],axis=0)

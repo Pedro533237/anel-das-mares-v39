@@ -17,6 +17,11 @@ public final class Basin implements Aquifer {
                 return Blocks.WATER.defaultBlockState();
             }
         }
+        if(y<=62 && y>0 && density<=0 && !Plan.inside(x,z)
+                && OuterOcean.distance(x,z)<=OuterOcean.LIMIT && y>OuterOcean.bed(x,z)){
+            surface=true;
+            return Blocks.WATER.defaultBlockState();
+        }
         return delegate.computeSubstance(x,y,z,density);
     }
     public boolean shouldScheduleFluidUpdate(){return !surface&&delegate.shouldScheduleFluidUpdate();}

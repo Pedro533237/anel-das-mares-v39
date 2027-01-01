@@ -1,4 +1,4 @@
-name: Build Anel das Marés v54
+name: Build Anel das Marés v55
 
 on:
   push:
@@ -55,11 +55,11 @@ jobs:
           chmod +x build.sh test.sh classpath.sh
           bash build.sh
 
-      - name: Publicar Anel_das_Mares_v54.jar
+      - name: Publicar Anel_das_Mares_v55.jar
         uses: actions/upload-artifact@v4
         with:
-          name: Anel_das_Mares_v54
-          path: Anel_das_Mares_v54.jar
+          name: Anel_das_Mares_v55
+          path: Anel_das_Mares_v55.jar
           if-no-files-found: error
 
   full-tests:
@@ -106,7 +106,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: relatorios-testes-v54
+          name: relatorios-testes-v55
           path: |
             runs/report
             runs/*.log

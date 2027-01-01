@@ -14,7 +14,7 @@ done
 cp -R resources/. "$out/src/"
 cp -R audit-data/. "$out/audit/"
 mkdir -p .build/mods
-(cd "$out/src" && zip -q -r ../Anel_das_Mares_v54.jar .)
+(cd "$out/src" && zip -q -r ../Anel_das_Mares_v55.jar .)
 (cd "$out/audit" && zip -q -r ../Inspect.jar .)
 cp "$out"/*.jar .build/mods/
-cp "$out"/Anel_das_Mares_v54.jar .
+cp "$out"/Anel_das_Mares_v55.jar .

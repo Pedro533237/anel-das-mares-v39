@@ -1,0 +1,11 @@
+-1312 -464 Y 43 51 hull 354 support True
+-1040 0 Y 41 49 hull 373 support True
+-1424 432 Y 45 53 hull 625 support True
+16 -1040 Y 27 35 hull 312 support True
+272 1280 Y 43 51 hull 567 support True
+-1744 -1008 Y 44 50 hull 288 support True
+-1568 1408 Y 37 43 hull 288 support True
+-896 -1568 Y 48 56 hull 601 support True
+1392 1600 Y 36 43 hull 238 support True
+2032 -1248 Y 44 52 hull 620 support True
+1920 576 Y 7 37 hull 320 support True

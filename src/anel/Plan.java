@@ -256,7 +256,7 @@ public final class Plan {
     }
     public static boolean allowRavineAt(int chunkX,int chunkZ){
         int bx=(chunkX<<4)+8,bz=(chunkZ<<4)+8;
-        // Outside the 2048x2048 custom square, keep 100% normal vanilla worldgen.
+        // Ravine sources outside the atlas remain native. The mask protects the sea floor.
         if(!inside(bx,bz))return true;
         int i=index(bx,bz);
         if(water(i)>0||near(i)>0)return false;
@@ -338,12 +338,25 @@ public final class Plan {
     public static boolean inside(int x,int z){return x>=-HALF&&x<HALF&&z>=-HALF&&z<HALF;}
     public static int edge(int x){return Math.clamp(x,-HALF,HALF-1);}
     public static float fade(int x,int z){
-        float t=Math.min(1f,(float)Math.hypot(x-edge(x),z-edge(z))/BLEND);
-        return t*t*(3-2*t);
+        return smooth((OuterOcean.distance(x,z)-OuterOcean.LIMIT)/(float)BLEND);
     }
     public static NoiseBiomeResolver wrap(NoiseBiomeResolver base,List<Holder<Biome>> types){
         return (x,y,z)->{
-            if(x< -256||x>=256||z< -256||z>=256||y< -16||y>=80)return base.getNoiseBiome(x,y,z);
+            if(y< -16||y>=80)return base.getNoiseBiome(x,y,z);
+            if(x< -256||x>=256||z< -256||z>=256){
+                int bx=4*x+2,bz=4*z+2;
+                if(OuterOcean.distance(bx,bz)>=OuterOcean.END)return base.getNoiseBiome(x,y,z);
+                int qx=(edge(bx)+HALF)>>2, qz=(edge(bz)+HALF)>>2;
+                int id=OuterOcean.biome(bx,bz,BIOMES[(31*512+qz)*512+qx]&255);
+                if(id<0)return base.getNoiseBiome(x,y,z);
+                if(y<4){
+                    var below=base.getNoiseBiome(x,y,z);
+                    switch(below.getRegisteredName()){
+                        case "minecraft:deep_dark","minecraft:dripstone_caves","minecraft:lush_caves":return below;
+                    }
+                }
+                return types.get(id);
+            }
             int i=((y+16)*512+z+256)*512+x+256;
             return types.get(BIOMES[i]&255);
         };

@@ -1,0 +1,15 @@
+{
+ "chunks": 251,
+ "sea_columns": 13729,
+ "at_62": {
+  "water": 12655,
+  "ice": 791,
+  "packed_ice": 283
+ },
+ "sea_errors": 0,
+ "height_errors": 0,
+ "vanilla_chunks": 60,
+ "changed_biomes": 0,
+ "changed_blocks": 10207,
+ "changed_chunks": 47
+}

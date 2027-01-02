@@ -1,12 +1,22 @@
-# Anel das Marés v58
+# Anel das Marés v59
 
 Projeto do gerador para Minecraft Java 26.4.1, Fabric Loader 0.20.1, Java 25 e seed 26427022. A área central mede 2048 × 2048 blocos. O JAR contém o plano do mundo. O jogo gera os chunks durante a exploração. A compilação é feita com ECJ e Bash.
 
+## Mapa e downloads da v59
+
+[Atlas interativo offline](dist/Anel_v59_Atlas.html) · [Imagem em alta resolução](dist/Anel_v59_Biomas.png) · [Mundo e mod](dist/Anel_das_Mares_v59_Fabric.zip) · [Mod Fabric](dist/Anel_das_Mares_v59.jar) · [Código do mod](dist/Anel_v59_Codigo_Fonte.zip)
+
+Baixe o HTML pelo botão de download do GitHub e abra o arquivo no navegador. O atlas permite buscar 51 biomas de superfície e 5 subterrâneos, além de consultar 54 estruturas planejadas e 16 entradas. O botão **Até ±2040** mostra o oceano externo. A Dappled Forest é o ponto B20, a oeste do rio.
+
+[![Anel das Marés, biomas da v59](dist/Anel_v59_Biomas.png)](dist/Anel_v59_Biomas.png)
+
+A imagem usa o plano da v59 e a seleção de biomas do Minecraft na altura prevista da superfície. As cores identificam os biomas. O oceano externo é amostrado. A [vista da Dappled Forest](dist/Anel_v59_Dappled_Forest.jpg) mostra os blocos gerados no servidor.
+
+Para refazer o atlas, prepare as dependências com o build abaixo, instale Pillow e as fontes Inter e Space Grotesk nos caminhos de `atlas59/poster.py` e rode `bash atlas59/generate.sh` na raiz do repositório. Os scripts de cartografia ficam em `atlas59/` no GitHub. O ZIP do código contém a distribuição original do mod.
+
 ## Jogar
 
-[Baixar o mod v58 para Fabric](https://github.com/Pedro533237/anel-das-mares-v39/raw/main/dist/Anel_das_Mares_v58.jar) · Java 25 · Minecraft 26.4.1 · Seed `26427022`
-
-Compile o código ou use o JAR do pacote Fabric. Coloque somente a versão 58 do mod em `mods`. Use o novo save ou copie `inputs/empty` para `saves/Anel_das_Mares_v58`. Guarde o mundo anterior. Chunks já visitados mantêm o terreno antigo.
+Compile o código ou use o JAR do pacote Fabric. Coloque somente a versão 59 do mod em `mods`. Use o novo save ou copie `inputs/empty` para `saves/Anel_das_Mares_v59`. Guarde o mundo anterior. Chunks já visitados mantêm o terreno antigo.
 
 A taiga nevada fica em X −560, Z −500 e o vale de taiga normal em X −170, Z −660. O pântano chega à costa interna sem abrir um canal no terreno. O mod mantém as cavernas da revisão do Antigravity e as 54 estruturas planejadas. A busca por `/locate` pode indicar posições da seed original. Consulte [ESTRUTURAS_SUBSOLO.txt](ESTRUTURAS_SUBSOLO.txt) para os pontos verificados na v56.
 
@@ -22,7 +32,7 @@ bash build.sh
 python3 conferir.py
 ```
 
-O mod sai na raiz como `Anel_das_Mares_v58.jar`. Use esse arquivo em mods. Para iniciar um save novo, copie `inputs/empty` para `saves/Anel_das_Mares_v58`. Preserve o save anterior. Não instale o Inspect.jar, usado só para auditoria. Para apenas jogar, o pacote Fabric já enviado contém o mod e o mundo.
+O mod sai na raiz como `Anel_das_Mares_v59.jar`. Use esse arquivo em mods. Para iniciar um save novo, copie `inputs/empty` para `saves/Anel_das_Mares_v59`. Preserve o save anterior. Não instale o Inspect.jar, usado só para auditoria. Para apenas jogar, o pacote Fabric já enviado contém o mod e o mundo.
 
 A compilação padrão usa os dados já preparados e executa verificações locais. O script conferir.py compara os arquivos internos com os da versão distribuída. Datas do ZIP não entram na comparação. Depois de modificar o projeto, diferenças são esperadas.
 
@@ -99,3 +109,13 @@ bash preview/picos.sh Peak58 imagens58
 O último comando usa g++, OpenMP e ImageMagick para ilustrar os blocos exportados. O diretório atlas56 ainda é material histórico.
 
 A etapa litoral58.py é chamada pelo gerador dos picos. A faixa continental sudeste passa a usar o bioma badlands, mantendo a profundidade do mar e os níveis dos rios. A zona 53 usa areia vermelha na margem seca. O arquivo litoral58.json separa a divisa terrestre da borda que toca a água. As pequenas ilhas fora da costa não foram recobertas.
+
+## Dappled Forest na v59
+
+A floresta agora ocupa a margem a oeste do rio, em X 311, Z −108, com dois trechos ao norte dos córregos em X 249, Z −254 e X 490, Z −243. O acampamento permaneceu na posição original e a floresta escura voltou ao local antigo. A etapa dappled59.py é executada por bash build.sh --rebuild. O atlas da v56 é histórico.
+
+Para conferir a área, gere a auditoria Forest59 com os limites de chunks 9,-29,52,5 e execute os comandos abaixo.
+
+    python3 tests/floresta59.py Forest59 results/floresta_server59.json
+    python3 tests/wet57.py Forest59 results/banhado_server59.json
+    bash preview/floresta59.sh Forest59 Anel_v59_Dappled_Forest.jpg

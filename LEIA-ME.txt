@@ -1,13 +1,16 @@
-Anel das Marés v58 • Minecraft Java 26.4.1 • Fabric Loader 0.20.1 • Java 25
+Anel das Marés v59 • Minecraft Java 26.4.1 • Fabric Loader 0.20.1 • Java 25
 Seed 26427022 • Sobrevivência
 
 Feche o jogo e use uma instância separada do Fabric. Retire o JAR antigo
 do Anel, guarde o save anterior e copie as pastas mods e saves deste ZIP
-para a pasta da instância. Abra Anel das Marés v58. Mantenha o mod instalado.
+para a pasta da instância. Abra Anel das Marés v59. Mantenha o mod instalado.
 Os chunks são criados durante a exploração. Use o mundo novo incluído,
 pois áreas já visitadas de outros mundos não se atualizam automaticamente.
 
 Pontos para visitar em X, Z
+Dappled Forest                   311, −108
+Dappled Forest a noroeste        249, −254
+Dappled Forest a nordeste        490, −243
 Pico da taiga                   −499, −203
 Colina vizinha                  −358, −167
 Pico no interior da selva        367, 263
@@ -39,9 +42,9 @@ Taiga normal no vale             −170, −660
 Pântano na nova baixada          363, −192
 Taiga ao sul da serra           −300, −240
 
-O servidor gerou os novos picos, o litoral das terras áridas, o banhado, o spawn e os naufrágios externos. Outros
+O servidor gerou a região da floresta, o banhado, o spawn e os naufrágios externos. Outros
 chunks são gerados durante a exploração. Para visitar as estruturas fixas,
-consulte ESTRUTURAS_SUBSOLO.txt. Na v58, a busca por /locate pode
+consulte ESTRUTURAS_SUBSOLO.txt. Na v59, a busca por /locate pode
 apontar para outros locais da seed.
 
 Oceano externo na v55

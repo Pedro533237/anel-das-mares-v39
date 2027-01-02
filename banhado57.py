@@ -24,7 +24,7 @@ PATHS=[
 def generate(base):
     out=base.copy()
     h,w,guard=out[:,WINDOW[0],WINDOW[1]]
-    s=ler(DEST,'quart')[31].repeat(4,0).repeat(4,1)[WINDOW]
+    s=ler(ROOT/'inputs/v57','quart')[31].repeat(4,0).repeat(4,1)[WINDOW]
     ok=np.isin(s,[38,39])&(w==0)
     z,x=np.mgrid[-320:-50,210:785]
     # Distância ao eixo com raio interpolado e irregularidade suave das margens.
@@ -55,7 +55,7 @@ def check(base,out):
     change=h!=a
     assert np.all(w>=b) and np.all(g>=c) and (g[extra]==255).all()
     assert np.all(extra<=change) and not (change&(b>0)).any()
-    s=ler(DEST,'quart')[31].repeat(4,0).repeat(4,1)
+    s=ler(ROOT/'inputs/v57','quart')[31].repeat(4,0).repeat(4,1)
     assert np.isin(s[change],[38,39]).all()
     assert not np.any(change & (ler(DEST,'access')[0]>0))
     for kind,_,_,boxes in json.loads((ROOT/'inputs/structures.json').read_text()):

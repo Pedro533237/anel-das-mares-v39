@@ -60,6 +60,8 @@ previous57=generate(base56)
 assert np.array_equal(previous57,ler(BASE57,"plan"))
 check(base56,previous57)
 expected58=build()
+from dappled59 import move
+assert move(expected58)==json.loads((root/"results/dappled59.json").read_text())
 for key,arr in expected58.items():assert np.array_equal(ler(DEST,key),arr)
 assert results(expected58)==json.loads((root/"results/picos58.json").read_text())
 h57,w57,g57=h,w,plan()[2]
@@ -83,7 +85,10 @@ from biomas56 import CAVE, FIXED, fragments
 profile=ler(DEST,"cave_profile").reshape(atual.shape)
 assert np.array_equal(profile[:25],ler(BASE,'quart')[:25])
 locked=np.isin(profile[31],FIXED)
-assert not (locked&(profile[31]!=atual[31])&~((profile[31]==7)&(atual[31]==49))).any()
+from dappled59 import mask
+marsh=(profile[31]==38)&(atual[31]==36)&mask()
+assert not (marsh&(w57>0).reshape(512,4,512,4).any(axis=(1,3))).any()
+assert not (locked&~marsh&(profile[31]!=atual[31])&~((profile[31]==7)&(atual[31]==49))).any()
 for layer,prior in zip(atual,profile):
  assert np.array_equal(layer,np.where(np.isin(prior,CAVE),prior,atual[31]))
 assert fragments(atual[31])[0]<fragments(profile[31])[0]

@@ -23,7 +23,7 @@ double noise(int x,int y,int z){
  return n/4294967296.;
 }
 V rgb(int c){return {double(c>>16),double((c>>8)&255),double(c&255)};}
-int colors[]={0,0x8cb94f,0x999896,0x846043,0x858788,0xb08068,0xc6c5be,0x938b85,0xe3e2d9,0x218ab9,0x8ec7e6,0xf6f8ff,0x538136,0x78a446,0x38632c,0x326148,0x558b2a,0xfaa7c6,0xb8b7aa,0x99973b,0xe8d599,0xdcc890,0xcd682f,0xb17054,0xcf6627,0xe8ac40,0xead3bd,0xa6492d,0x754433,0xb0947f,0xeae4d5,0xc83228,0xad8a68,0xe1d6b5,0x735131,0x514637,0xff8426,0x73923b,0xbda15b,0x978585,0x858582,0x748057,0x55822b,0x604630,0xba9156};
+int colors[]={0,0x8cb94f,0x999896,0x846043,0x858788,0xb08068,0xc6c5be,0x938b85,0xe3e2d9,0x218ab9,0x8ec7e6,0xf6f8ff,0x538136,0x78a446,0x38632c,0x326148,0x558b2a,0xfaa7c6,0xb8b7aa,0x99973b,0xe8d599,0xdcc890,0xcd682f,0xb17054,0xcf6627,0xe8ac40,0xead3bd,0xa6492d,0x754433,0xb0947f,0xeae4d5,0xc83228,0xad8a68,0xe1d6b5,0x735131,0x514637,0xff8426,0x73923b,0xbda15b,0x978585,0x858582,0x748057,0x55822b,0x604630,0xba9156,0,0,0,0,0,0,0,0,0xda4823,0xf69121,0xf1c43b};
 int X,Y,Z,W,H,D;
 vector<unsigned char>a;
 inline int at(int x,int y,int z){
@@ -40,7 +40,7 @@ Hit trace(V o,V d,double far,bool shadow=false){
  while(t<far){
  if((unsigned)x>=(unsigned)W||(unsigned)z>=(unsigned)D||y<0||(y>=H&&j>0))break;
  int b=at(x,y,z);
- if(b>44){
+ if(b>44&&b<=52){
     double surface=y+(b-44)*.125;
     if(o.y+d.y*t<=surface+.000001)return {n,11,t};
     if(d.y<0){
@@ -75,12 +75,12 @@ V pixel(V o,V d){
  double macro=noise(xx,yy,zz)-.5;
  if(b==1&&!n.y){
     if(v<.72+.12*noise(xx,s,zz))base=rgb(colors[3]);
-    else if(at(x,y+1,z)>44)base=rgb(0xcad5d9);
+    else if(at(x,y+1,z)>44&&at(x,y+1,z)<=52)base=rgb(0xcad5d9);
  }
  if(b==31&&s%7<=1&&r%7<=1)base=rgb(0xffdbc7);
  if(b==30&&r%5==1&&grain<-.16)base=rgb(0x393530);
  if(b==43&&n.y==0)grain=.45*grain+.65*(noise(xx*16+s,yy,zz)-.5);
- bool leaf=b>=12&&b<=19;
+ bool leaf=(b>=12&&b<=19)||b>=53;
  if(leaf)base=base*(1.04+macro*.26);
  if(b==9){
  int depth=0;while(depth<17&&at(x,y-depth,z)==9)++depth;
@@ -91,7 +91,7 @@ V pixel(V o,V d){
  base=base*(1.+(leaf?.46:b==11?.035:.19)*tex*grain+.056*macro);
  V e=p+n*.006;
  V U=n.x?V{0,0,1}:V{1,0,0},Vv=n.y?V{0,0,1}:V{0,1,0};
- auto occ=[&](int i,int j){int a=cell(e+U*i+Vv*j);return a&&a!=9&&a<45;};
+ auto occ=[&](int i,int j){int a=cell(e+U*i+Vv*j);return a&&a!=9&&(a<45||a>=53);};
  double ambient=0;
  for(int i:{-1,1})for(int j:{-1,1}){
  double w=(i>0?u:1-u)*(j>0?v:1-v);

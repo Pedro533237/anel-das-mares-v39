@@ -1,0 +1,28 @@
+{
+ "old_columns": 7184,
+ "old_dappled": 0,
+ "old_poplar": 0,
+ "old_dark_forest": 7119,
+ "new_surface": 37411,
+ "centres": [
+  {
+   "x": 249,
+   "z": -254,
+   "y": 85,
+   "poplar_columns": 1844
+  },
+  {
+   "x": 490,
+   "z": -243,
+   "y": 72,
+   "poplar_columns": 2790
+  },
+  {
+   "x": 311,
+   "z": -108,
+   "y": 79,
+   "poplar_columns": 10811
+  }
+ ],
+ "height_errors": 0
+}

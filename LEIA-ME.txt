@@ -1,13 +1,20 @@
-Anel das Marés v55 • Minecraft Java 26.4.1 • Fabric Loader 0.20.1 • Java 25
+Anel das Marés v58 • Minecraft Java 26.4.1 • Fabric Loader 0.20.1 • Java 25
 Seed 26427022 • Sobrevivência
 
 Feche o jogo e use uma instância separada do Fabric. Retire o JAR antigo
 do Anel, guarde o save anterior e copie as pastas mods e saves deste ZIP
-para a pasta da instância. Abra Anel das Marés v55. Mantenha o mod instalado.
+para a pasta da instância. Abra Anel das Marés v58. Mantenha o mod instalado.
 Os chunks são criados durante a exploração. Use o mundo novo incluído,
 pois áreas já visitadas de outros mundos não se atualizam automaticamente.
 
 Pontos para visitar em X, Z
+Pico da taiga                   −499, −203
+Colina vizinha                  −358, −167
+Pico no interior da selva        367, 263
+Pico da serra de bambu           548, 301
+Costa das terras áridas          520, 580
+Córrego do pântano               348, −197
+Braço do manguezal               705, −259
 Praia de areia ao norte          −150, −807
 Nascente na taiga                −168, −716
 Fim do rio                       −298, −491
@@ -32,9 +39,9 @@ Taiga normal no vale             −170, −660
 Pântano na nova baixada          363, −192
 Taiga ao sul da serra           −300, −240
 
-O servidor já gerou o entorno do spawn e as áreas verificadas. Outros
+O servidor gerou os novos picos, o litoral das terras áridas, o banhado, o spawn e os naufrágios externos. Outros
 chunks são gerados durante a exploração. Para visitar as estruturas fixas,
-consulte ESTRUTURAS_SUBSOLO.txt. Na v55, a busca por /locate pode
+consulte ESTRUTURAS_SUBSOLO.txt. Na v58, a busca por /locate pode
 apontar para outros locais da seed.
 
 Oceano externo na v55
@@ -50,9 +57,23 @@ Para servidor Fabric com o Chunky instalado no mundo principal, use no jogo
 /chunky start
 
 No console, omita a barra inicial. A pré-geração é opcional. O save incluído
-só contém áreas amostradas pelo servidor. Usar o Chunky sobre chunks já
-gerados pela v54 não troca o terreno deles. Guarde uma cópia do mundo antigo.
+gera o resto do núcleo durante a exploração. Usar o Chunky sobre chunks já
+gerados por versões anteriores não troca o terreno deles. Guarde uma cópia do mundo antigo.
 
-Na amostra além da transição, os 60 chunks tinham os mesmos biomas do
+Na amostra da v55 além da transição, os 60 chunks tinham os mesmos biomas do
 controle vanilla. Em 47 deles houve diferenças de blocos. O mod não garante
 igualdade bloco a bloco com um mundo gerado em outra execução.
+
+Verificação da v56
+A superfície mantém 51 tipos de bioma. As manchas terrestres desconectadas
+com menos de 16 células de 4 × 4 passaram de 324 para 8. As que ficaram
+estão em ilhotas. Rios, praias, costas rochosas, pântano, manguezal,
+campos de cogumelos e oceanos têm tratamento próprio e ficaram fora da conta.
+As faixas verticais de outros biomas foram substituídas pelo bioma da
+superfície, preservando os cinco biomas de caverna.
+
+A mesma seed com o mod gera menos espaços vazios que no vanilla.
+Entre Y −54 e 45, o núcleo teve 2,59% de ar contra 10,11% sem o mod.
+Na faixa externa até ±2040 foram 1,70% contra 8,78% antes da decoração.
+As 16 descidas são acessíveis. O teste confirmou continuação em 12.
+Veja Entradas.txt.

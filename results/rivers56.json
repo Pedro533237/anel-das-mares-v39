@@ -1,0 +1,20 @@
+{
+ "river": {
+  "components_planned": 19,
+  "components_observed": 19,
+  "planned": 65787,
+  "source_or_ice_y62": 65787,
+  "air_y62": 0,
+  "water_y63": 0,
+  "solid_at_y62": {}
+ },
+ "frozen_river": {
+  "components_planned": 2,
+  "components_observed": 2,
+  "planned": 6625,
+  "source_or_ice_y62": 6625,
+  "air_y62": 0,
+  "water_y63": 0,
+  "solid_at_y62": {}
+ }
+}

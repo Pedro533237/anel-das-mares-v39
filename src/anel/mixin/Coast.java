@@ -21,6 +21,13 @@ abstract class Coast {
                 if(Plan.skin(i)==2)return Blocks.STONE.defaultBlockState();
                 return (depth==0?Blocks.GRASS_BLOCK:Blocks.DIRT).defaultBlockState();
             }
+            // Variação local nas faces de pedra dos novos picos. Não troca minérios.
+            if(y>105&&depth>=0&&depth<=5&&b.is(Blocks.STONE)&&Plan.stony(i)
+                &&((x>=264&&x<780&&z>=92&&z<408)||(x>=-576&&x< -300&&z>=-288&&z< -92))
+                &&"minecraft:stony_peaks".equals(Plan.biomeName(x,y,z))){
+                double vein=Math.sin(.047*x+.036*z+.015*y)+.39*Math.cos(.086*z-.018*x)+.14*Math.sin(.15*x+.084*z);
+                if(Math.abs(vein)<.135)return Blocks.CALCITE.defaultBlockState();
+            }
             if(Plan.stony(i)&&y>90&&y>=Plan.h(i)-6&&(Plan.soil(b)||b.is(Blocks.GRAVEL))){
                 // Discontinuous pale mineral seams in the exposed ridge, never on a beach.
                 double band=Math.sin(x*.068+z*.036)+.52*Math.sin(z*.14-x*.039+y*.074);
@@ -31,6 +38,7 @@ abstract class Coast {
             if(Plan.water(i)>0&&y>Plan.MAX_WATER&&(Plan.soil(b)||b.is(Blocks.GRAVEL)||b.is(Blocks.SAND)||b.is(Blocks.SANDSTONE)||b.is(Blocks.MUD)))return Blocks.AIR.defaultBlockState();
             if(b.is(Blocks.SANDSTONE)&&(Plan.coldBeach(i)||Plan.isColdBiome(Plan.biomeName(x,y,z))))
                 return (y>=Plan.h(i)-1?Blocks.GRAVEL:Blocks.STONE).defaultBlockState();
+            if(Plan.redShore(i)&&depth>=0&&depth<=4&&(b.is(Blocks.SAND)||b.is(Blocks.SANDSTONE)||b.is(Blocks.GRAVEL)))return Plan.shore(i,y);
             if(Plan.beach(i)&&y>=Plan.h(i)-5&&Plan.soil(b))
                 return Plan.shore(i,y);
         }

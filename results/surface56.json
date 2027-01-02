@@ -1,0 +1,31 @@
+{
+ "columns": 4194304,
+ "planned": 2418999,
+ "height_errors": 0,
+ "drops_ge12": 344,
+ "exactly12": 94,
+ "dry": {
+  "count": 0,
+  "first_xz": []
+ },
+ "spill": {
+  "count": 0,
+  "first_xz": []
+ },
+ "flow": {
+  "count": 0,
+  "first_xz": []
+ },
+ "bed_air": {
+  "count": 0,
+  "first_xz": []
+ },
+ "unfilled_surface": {
+  "count": 0,
+  "first_xz": []
+ },
+ "seam": {
+  "count": 0,
+  "first_xz": []
+ }
+}

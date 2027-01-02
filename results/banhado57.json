@@ -1,0 +1,12 @@
+{
+  "swamp": 3381,
+  "mangrove": 1859,
+  "min_distance_to_central_water": 20.591260281974,
+  "depths": [
+    0,
+    3145,
+    1989,
+    106
+  ],
+  "ocean_unchanged": true
+}

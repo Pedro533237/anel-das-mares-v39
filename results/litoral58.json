@@ -1,0 +1,22 @@
+{
+ "changed": 17152,
+ "biomes": {
+  "minecraft:jungle": 81,
+  "minecraft:badlands": 16556,
+  "minecraft:beach": 16,
+  "minecraft:sparse_jungle": 40,
+  "minecraft:lukewarm_ocean": 122,
+  "minecraft:wooded_badlands": 21,
+  "minecraft:ocean": 20,
+  "minecraft:savanna": 44
+ },
+ "by_water": {
+  "minecraft:badlands": 345,
+  "minecraft:lukewarm_ocean": 39,
+  "minecraft:ocean": 5
+ },
+ "materials": {
+  "red_sand": 389
+ },
+ "red_sand_or_clay": 59053
+}

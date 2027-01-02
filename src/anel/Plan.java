@@ -22,9 +22,12 @@ public final class Plan {
     public static boolean approach(int i){return ACCESS[SIZE*2+i]!=0;}
     public static boolean stony(int i){return ZONE[i]==17;}
     public static float peak(int i){return (ZONE[i+SIZE]&255)/255f;}
-    public static boolean beach(int i){return ZONE[i]==10||ZONE[i]==14;}
+    public static boolean redShore(int i){return ZONE[i]==53;}
+    public static boolean beach(int i){return ZONE[i]==10||ZONE[i]==14||redShore(i);}
     public static boolean soil(BlockState b){return b.is(Blocks.DIRT)||b.is(Blocks.GRASS_BLOCK)||b.is(Blocks.PODZOL)||b.is(Blocks.ROOTED_DIRT)||b.is(Blocks.COARSE_DIRT);}
-    public static BlockState shore(int i,int y){return (coldBeach(i)?(y>=h(i)-1?Blocks.GRAVEL:Blocks.STONE):(y<h(i)-2?Blocks.SANDSTONE:Blocks.SAND)).defaultBlockState();}
+    public static BlockState shore(int i,int y){
+        if(redShore(i))return (y<h(i)-1?Blocks.RED_SANDSTONE:Blocks.RED_SAND).defaultBlockState();
+        return (coldBeach(i)?(y>=h(i)-1?Blocks.GRAVEL:Blocks.STONE):(y<h(i)-2?Blocks.SANDSTONE:Blocks.SAND)).defaultBlockState();}
     public static boolean coldBeach(int i){return ZONE[i]==10;}
     public static boolean jungle(int i){return ZONE[i]==32||ZONE[i]==33||ZONE[i]==50;}
     public static boolean ocean(int i){int b=ZONE[i];return water(i)>0&&(b==12||b>=23&&b<=28||b==37||b==38);}
@@ -32,6 +35,7 @@ public final class Plan {
     public static float chance(int x,int z){return hash2(x,z)*.5f+.5f;}
     public static final byte[] DATA=bytes("plan.gz",3*SIZE);
     private static final byte[] SMOOTH_H=blurHeight(blurHeight(DATA,SIDE,6),SIDE,6);
+    private static final byte[] PROFILE=bytes("cave_profile.gz",96*512*512);
     private static final byte[] BIOMES=bytes("quart.gz",96*512*512);
     public static final String[] NAMES=lines("names.txt");
     public static final int MIN_WATER_BED, MAX_WATER;
@@ -129,7 +133,7 @@ public final class Plan {
                     continue;
                 }
                 int qy=Math.clamp((hv+64)>>2,0,95);
-                int bid=BIOMES[((qy*512)+qz)*512+qx]&255;
+                int bid=PROFILE[((qy*512)+qz)*512+qx]&255;
                 int w=ENTRANCE_WEIGHT[bid];
                 if(w==0){raw[qz*512+qx]=0;continue;}
                 // Elevation boost: higher hills/mountains invite entrances; flat lowlands stay clean
@@ -239,7 +243,7 @@ public final class Plan {
         int qx=Math.clamp((x+HALF)>>2,0,511);
         int qz=Math.clamp((z+HALF)>>2,0,511);
         int qy=Math.clamp((y+64)>>2,0,95);
-        int bid=BIOMES[((qy*512)+qz)*512+qx]&255;
+        int bid=PROFILE[((qy*512)+qz)*512+qx]&255;
         return CAVE_TRIM[bid];
     }
     public static boolean isDeepDark(int x,int y,int z){

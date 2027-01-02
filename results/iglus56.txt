@@ -1,0 +1,12 @@
+-288 -672
+red_bed 2 -285 92 -665
+furnace 1 -283 92 -669
+ladder 22 -285 69 -667
+chest 1 -284 68 -669
+brewing_stand 1 -284 69 -665
+['minecraft:grove' 'minecraft:snowy_taiga']
+-176 -432
+red_bed 2 -175 68 -430
+furnace 1 -171 68 -428
+-560 -512
+-464 -400

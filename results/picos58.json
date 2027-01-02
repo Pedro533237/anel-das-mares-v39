@@ -1,0 +1,38 @@
+{
+  "taiga": {
+    "x": -499,
+    "z": -203,
+    "previous_max": 101,
+    "y": 148
+  },
+  "colina": {
+    "x": -358,
+    "z": -167,
+    "previous_max": 91,
+    "y": 125
+  },
+  "selva": {
+    "x": 367,
+    "z": 263,
+    "previous_max": 88,
+    "y": 166
+  },
+  "selva_oeste": {
+    "x": 435,
+    "z": 235,
+    "previous_max": 120,
+    "y": 149
+  },
+  "bambu": {
+    "x": 548,
+    "z": 301,
+    "previous_max": 133,
+    "y": 183
+  },
+  "selva_leste": {
+    "x": 703,
+    "z": 200,
+    "previous_max": 129,
+    "y": 161
+  }
+}

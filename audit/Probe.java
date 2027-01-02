@@ -55,6 +55,7 @@ public class Probe {
  var biome=lvl.registryAccess().lookupOrThrow(Registries.BIOME);
  try(var names=new PrintWriter(dir.resolve("biomes.txt").toFile())){for(var b:biome)names.println(biome.getId(b)+" "+biome.getKey(b));}
  var resolver=source.getGenerator().getBiomeSource().createUncachedResolver(source.randomState());
+ boolean sea=Boolean.getBoolean("anel.seaCounts");
  int step=Integer.parseInt(args[2]);
  if(Math.abs(step)!=1)throw new IllegalArgumentException();
  for(int a=3;a<args.length;a++){
@@ -73,7 +74,18 @@ public class Probe {
  while(k>=-64&&!t.isOpaque().test(c.getSection((k+64)>>4).getBlockState(i,k&15,j)))k--;
  if(h.getHighestTaken(i,j)!=k){errors++;height.println((16*x+i)+" "+(16*z+j)+" "+t+" "+h.getHighestTaken(i,j)+" "+k);}
  }}
- try(var out=new DataOutputStream(new BufferedOutputStream(new DeflaterOutputStream(Files.newOutputStream(dir.resolve(x+"_"+z+".bin")),new Deflater(1),65536),65536))){
+ if(sea){
+   // Count every block of the offshore belt inside the requested square, including boundary chunks.
+   int[] profile=new int[100];int columns=0;
+   for(int j=0;j<16;j++)for(int i=0;i<16;i++){
+      if(Math.max(Math.abs(16*x+i),Math.abs(16*z+j))>2040)continue;
+      columns++;
+      for(int y=10;y<110;y++)if(c.getSection(y>>4).getBlockState(i,y&15,j).isAir())profile[y-10]++;
+   }
+   structures.print("PROFILE "+x+" "+z+" "+columns);
+   for(int total:profile)structures.print(" "+total);
+   structures.println();
+ }else try(var out=new DataOutputStream(new BufferedOutputStream(new DeflaterOutputStream(Files.newOutputStream(dir.resolve(x+"_"+z+".bin")),new Deflater(1),65536),65536))){
  for(int s=0;s<24;s++){
  var sec=c.getSection(s);
 

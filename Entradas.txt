@@ -1,4 +1,4 @@
-ANEL DAS MARÉS   /   v55   •   ENTRADAS DE CAVERNAS
+ANEL DAS MARÉS   /   v58   •   ENTRADAS DE CAVERNAS
 
 Coordenadas dos pés em X, Y, Z. 
 A segunda posição marca a extremidade da descida, já na caverna.
@@ -22,3 +22,7 @@ Nº   Entrada            Destino
 16   -748, 75, 220      -757, 69, 236
 
 Stony Peaks • ponto alto do relevo planejado em X 267, Z -403.
+
+Teste da v56
+As 16 descidas passam no teste até o destino indicado. Em 03, 04, 06 e 13
+o teste não confirmou que a caverna continue além da rampa.

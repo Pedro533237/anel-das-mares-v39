@@ -1,0 +1,11 @@
+{
+ "checked": 25165824,
+ "resolver_errors": 0,
+ "shifted_samples": 1152518,
+ "shifted_outside_grid_edge": 3380,
+ "distant_samples": 0,
+ "surface_columns": 4194304,
+ "surface_different_from_flat_quart": 84876,
+ "surface_unmatched_at_edge": 0,
+ "surface_unmatched_interior": 0
+}

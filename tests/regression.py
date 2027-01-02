@@ -53,8 +53,19 @@ def bytes_grid(p,shape):
  with gzip.open(p,'rb') as f:return np.frombuffer(f.read(),'u1').reshape(shape)
 res=root/'resources/anel'
 from margem import ler,BASE,DEST,FRIOS,NUCLEOS
+from banhado57 import check,generate
+base56=ler(root/"inputs","plan56")
+from picos58 import build,BASE57,results
+previous57=generate(base56)
+assert np.array_equal(previous57,ler(BASE57,"plan"))
+check(base56,previous57)
+expected58=build()
+for key,arr in expected58.items():assert np.array_equal(ler(DEST,key),arr)
+assert results(expected58)==json.loads((root/"results/picos58.json").read_text())
+h57,w57,g57=h,w,plan()[2]
+h,w,near=base56.astype("i2")
 anterior,agua,borda=ler(BASE,'plan').astype('i2')
-assert np.array_equal(agua,w) and np.array_equal(borda,plan()[2])
+assert np.array_equal(agua,w) and np.array_equal(borda,near)
 assert np.array_equal(h[w>0],anterior[w>0])
 z,x=np.where(h!=anterior)
 assert ((x>=1024+196)&(x<=1024+486)&(z>=1024-255)&(z<=1024-130)).all()
@@ -68,7 +79,14 @@ for _,_,_,boxes in planned:
    idx=np.s_[c+1024:f+1025,a+1024:d+1025]
    assert np.array_equal(h[idx],anterior[idx])
 atual=ler(DEST,'quart')
-assert np.array_equal(atual[:25],ler(BASE,'quart')[:25])
+from biomas56 import CAVE, FIXED, fragments
+profile=ler(DEST,"cave_profile").reshape(atual.shape)
+assert np.array_equal(profile[:25],ler(BASE,'quart')[:25])
+locked=np.isin(profile[31],FIXED)
+assert not (locked&(profile[31]!=atual[31])&~((profile[31]==7)&(atual[31]==49))).any()
+for layer,prior in zip(atual,profile):
+ assert np.array_equal(layer,np.where(np.isin(prior,CAVE),prior,atual[31]))
+assert fragments(atual[31])[0]<fragments(profile[31])[0]
 nomes=(res/'names.txt').read_text().splitlines()
 neve=np.isin(atual[31],[nomes.index('minecraft:'+n) for n in FRIOS])
 massas,total=nd.label(neve)
@@ -99,14 +117,14 @@ names=(res/'names.txt').read_text().splitlines()
 deep=(q<18)
 assert np.isin(old[q[deep],j[deep],i[deep]],[names.index('minecraft:'+k) for k in ['snowy_beach','frozen_ocean','deep_frozen_ocean']]).all()
 skin=bytes_grid(res/'foothills.gz',h.shape)
-assert not np.any((skin>0)&((w>0)|active))
+assert not np.any((skin>0)&((w57>0)|active))
 assert set(np.unique(skin))=={0,1,2}
 before=bytes_grid(root/'inputs/plan45.gz',(3,2048,2048))
-assert (w>=before[1]).all() and (plan()[2]>=before[2]).all()
+assert (w>=before[1]).all() and (near>=before[2]).all()
 river=(w!=before[1])
 assert river.sum()>4000 and nd.label(river)[1]==1
 assert np.all((h[river]<62)&(w[river]==62))
-assert np.all(plan()[2][river]==255)
+assert np.all(near[river]==255)
 assert np.all((w==before[1])|river)
 beach=np.isin(np.load(root/'inputs/relevo.npz')['bm'],[10,14])
 change=before[0]!=h

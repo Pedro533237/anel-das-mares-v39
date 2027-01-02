@@ -1,0 +1,21 @@
+{'dry': 0, 'spill': 0, 'flow': 0, 'bed_air': 0, 'agua': 12223, 'colunas': 84992}
+Neve isolada -24 -17 0
+-560 76 -500 minecraft:snowy_taiga snow
+-170 62 -660 minecraft:taiga air
+-300 75 -240 minecraft:taiga air
+363 64 -192 minecraft:swamp vine
+Maior vão vertical em X 200, Z 440 51
+ancient_city reinforced_deepslate 56
+livre -272 -35 -513
+trail_ruins suspicious_gravel 81
+livre -252 81 -350
+mineshaft rail 174
+livre 385 -35 -386
+mineshaft rail 269
+livre -631 -26 -273
+stronghold end_portal_frame 12
+livre -503 -14 299
+mineshaft_mesa rail 121
+livre 430 67 499
+trial_chambers trial_spawner 12
+livre 260 -13 588
